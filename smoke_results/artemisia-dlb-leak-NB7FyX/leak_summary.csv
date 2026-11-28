@@ -1,0 +1,4 @@
+condition,n,accuracy_pct,chance_pct
+leaky,80,100.0,25.0
+blind,80,25.0,25.0
+padded,80,26.2,25.0

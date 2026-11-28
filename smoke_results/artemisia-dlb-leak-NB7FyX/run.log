@@ -1,0 +1,16 @@
+Started: 2026-11-21T15:27:05-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: sbanaka
+Device: /dev/dlb0, PCI 0000:78:00.0, Intel DLB 8.14.0
+Victim CPU: 18   Observer CPU: 22
+classes=4 trials/class=20 slots=6 plateau_ms=90 observer_poll_ms=1000
+f0710a7590ca49104ce016081805a8d47b8431889486aa8617471916486c350d  share_probe.c
+e95fc58c5a2b742ea9eb625cae5782c261921984ee44be99d4a74036f9cdbce8  share_probe
+fcfc366915e81d6561a4137e3f4ae5f31eb22c8c73e4db3ade15cf1ccaab17fa  run_leak.sh
+a33c3e640189f21f8b6488df9b3821ffb184a68d42580572d4228c0e2c080357  /home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/libdlb/libdlb.so
+
+ran 240 of 240 jobs
+Sequence numbers after: group0=64 group1=64
+Free domains after: 32/32
+Finished: 2026-11-21T15:31:40-05:00
