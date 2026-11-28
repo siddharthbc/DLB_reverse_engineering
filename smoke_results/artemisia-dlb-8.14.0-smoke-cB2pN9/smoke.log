@@ -1,0 +1,4 @@
+mode=ordered device=/dev/dlb0 domain=31 batch=4 ports=6 cq_depth=8 history_per_port=16 ldb_or_combined_credits=384 combined=0 seq_numbers=64
+ordered: 1 complete trials; payloads validated; restored order validated
+mode=unordered device=/dev/dlb0 domain=31 batch=4 ports=6 cq_depth=8 history_per_port=16 ldb_or_combined_credits=384 combined=0 seq_numbers=0
+unordered: 1 complete trials; payloads validated; no order guarantee asserted

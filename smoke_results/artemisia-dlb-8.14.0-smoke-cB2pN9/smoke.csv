@@ -1,0 +1,9 @@
+trial,mode,device,domain,batch,event_id,worker_port,forward_rank,output_rank,cpu_begin,cpu_end,send_begin_ns,send_end_ns,input_recv_ns,forward_begin_ns,forward_end_ns,output_recv_ns,end_to_end_ns,forward_return_to_recv_ns,send_retries,forward_retries,forwards_at_receive,matches_input_order
+0,ordered,0,31,4,0,4,3,0,74,74,5616,8419,11297,41908,41990,43197,37581,1207,0,0,4,1
+0,ordered,0,31,4,1,11,2,1,74,74,13077,13266,14322,21707,21814,44501,31424,22687,0,0,4,1
+0,ordered,0,31,4,2,2,1,2,74,74,16094,16157,17266,21577,21682,44718,28624,23036,0,0,4,1
+0,ordered,0,31,4,3,9,0,3,74,74,19017,19081,20162,21128,21534,44848,25831,23314,0,0,4,1
+0,unordered,0,31,4,0,4,3,3,74,74,3229,4850,6708,36919,37006,37645,34416,639,0,0,4,0
+0,unordered,0,31,4,1,11,2,2,74,74,8519,8596,9644,16731,16833,18096,9577,1263,0,0,3,0
+0,unordered,0,31,4,2,2,1,1,74,74,11426,11514,12549,16610,16706,17940,6514,1234,0,0,3,0
+0,unordered,0,31,4,3,9,0,0,74,74,14276,14340,15406,16453,16574,17647,3371,1073,0,0,3,0

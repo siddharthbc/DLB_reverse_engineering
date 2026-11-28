@@ -1,0 +1,69 @@
+﻿{
+  "schema_version": 1,
+  "hostname": "artemisia.ece.ncsu.edu",
+  "os": "Linux",
+  "kernel": "6.17.8-1.el9.elrepo.x86_64",
+  "effective_uid": 475205,
+  "permission_identity": "effective IDs",
+  "roots": {
+    "sysfs": "/sys",
+    "proc": "/proc",
+    "dev": "/dev"
+  },
+  "cpu": {
+    "models": [
+      "Intel(R) Xeon(R) Gold 5420+"
+    ],
+    "logical_cpus_in_proc": 111,
+    "amx_flags_on_any_cpu": [
+      "amx_bf16",
+      "amx_int8",
+      "amx_tile"
+    ],
+    "amx_flags_on_every_cpu": [
+      "amx_bf16",
+      "amx_int8",
+      "amx_tile"
+    ],
+    "amx_execution_tested": false
+  },
+  "dlb_devices": [
+    {
+      "pci_address": "0000:78:00.0",
+      "vendor_id": "8086",
+      "device_id": "2710",
+      "generation": "2.0",
+      "function": "PF",
+      "driver": null,
+      "numa_node": "0",
+      "iommu_group": "4",
+      "physical_function": null,
+      "sriov_numvfs": "0",
+      "sriov_totalvfs": "16",
+      "usability": "not tested"
+    },
+    {
+      "pci_address": "0000:f5:00.0",
+      "vendor_id": "8086",
+      "device_id": "2710",
+      "generation": "2.0",
+      "function": "PF",
+      "driver": null,
+      "numa_node": "1",
+      "iommu_group": "26",
+      "physical_function": null,
+      "sriov_numvfs": "0",
+      "sriov_totalvfs": "16",
+      "usability": "not tested"
+    }
+  ],
+  "device_nodes": [],
+  "warnings": [],
+  "pci_id_reference": "https://github.com/DPDK/dpdk/blob/v25.11/drivers/event/dlb2/pf/base/dlb2_hw_types.h",
+  "notes": [
+    "Presence and permission checks do not prove usability. Device nodes are never opened; driver APIs, domain resources, ownership, IOMMU-group viability, container/LSM policy, and runtime library compatibility are not tested.",
+    "AMX flags do not prove this process has tile-state permission or can execute AMX.",
+    "No matching PCI function means no recognized DLB is visible in this sysfs view; hardware may be hidden, disabled, unassigned to this VM/container, or a different generation.",
+    "DLB node names are not assumed to identify PCI functions. Only sysfs-linked nodes are associated; VFIO control nodes are shared infrastructure."
+  ]
+}

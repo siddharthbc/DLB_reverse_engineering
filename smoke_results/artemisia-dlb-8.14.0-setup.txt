@@ -1,0 +1,242 @@
+Intel DLB 8.14.0 setup on Artemisia
+===================================
+
+Date                         November 19, 2026
+SSH account                  sbanaka@artemisia.ece.ncsu.edu
+Running kernel               6.17.8-1.el9.elrepo.x86_64
+PCI device                   0000:78:00.0 (Intel DLB 2.0, 8086:2710)
+Linux device                 /dev/dlb0
+Remote staging directory     /home/sbanaka/dlb-install-8.14.0.Zt43vb
+
+This record assembles the setup commands in chronological order. The appendix
+contains the activation script and build and smoke output copied from Artemisia.
+The kernel module and device permissions were set up for the running boot.
+
+1. Check the host and prerequisites (Artemisia, Bash)
+
+hostname -f
+uname -r
+cat /etc/os-release
+sudo -n -l 2>&1
+kernel=$(uname -r)
+ls -ld "/lib/modules/$kernel/build" "/usr/src/kernels/$kernel"
+rpm -q "kernel-ml-devel-$kernel" "kernel-devel-$kernel" gcc make elfutils-libelf-devel openssl-devel acl
+mokutil --sb-state
+modinfo dlb2
+lspci -Dnnk -d 8086:2710
+find /dev -maxdepth 2 -name 'dlb*' -ls
+
+The matching kernel-ml-devel package and compiler were installed. Secure Boot
+was disabled. Both DLB functions were unbound and sudo required a password.
+
+2. Stage and verify the source (Artemisia, Bash)
+
+umask 077
+mktemp -d "$HOME/dlb-install-8.14.0.XXXXXX"
+
+We used scp.exe from Windows to copy dlb_linux_src_release_8.14.0.txz and
+dlb/order_bench.c into the directory returned by mktemp. The archive checksum
+on Artemisia matched the user's local file and the Intel mirror download.
+
+cd /home/sbanaka/dlb-install-8.14.0.Zt43vb
+sha256sum dlb_linux_src_release_8.14.0.txz order_bench.c
+
+2222fdc0b18fce9aaa13a3f733579aa17931259c3b0f56f90083f33fc446177d  dlb_linux_src_release_8.14.0.txz
+63e88aa357e680c5156baf19efb56656cef5ab528972d343bc5c92bf4e7ef2e2  order_bench.c
+
+3. Build the driver, matching library, and benchmark (Artemisia, Bash)
+
+work=/home/sbanaka/dlb-install-8.14.0.Zt43vb
+cd "$work"
+printf '%s  %s\n' 2222fdc0b18fce9aaa13a3f733579aa17931259c3b0f56f90083f33fc446177d dlb_linux_src_release_8.14.0.txz | sha256sum --check --strict
+src=$(mktemp -d "$work/source.XXXXXX")
+tar -xJf dlb_linux_src_release_8.14.0.txz -C "$src" --no-same-owner --no-same-permissions
+driver="$src/dlb/driver/dlb2"
+library="$src/dlb/libdlb"
+kernel=$(uname -r)
+(cd "$driver" && make -j4 KSRC="/lib/modules/$kernel/build" SIOV=n SRIOV_LM=n) 2>&1 | tee "$work/driver-build.log"
+module="$driver/dlb2.ko"
+modinfo -F name "$module"
+modinfo -F vermagic "$module" | grep -F -- "$kernel"
+modinfo -F depends "$module"
+(cd "$library" && make -j4 lib) 2>&1 | tee "$work/library-build.log"
+cc -O2 -std=c11 -Wall -Wextra -Werror -I"$library" "$work/order_bench.c" -L"$library" -ldlb -pthread -o "$work/order_bench"
+LD_LIBRARY_PATH="$library" "$work/order_bench" --help
+printf '%s\n' "$library" > "$work/library.path"
+printf '%s\n' "$module" > "$work/module.path"
+sha256sum "$module"
+
+The extracted directory was source.vl8d7J. The module's build metadata matched
+the running kernel and listed no module dependencies.
+
+4. Activate one DLB device
+
+We wrote activate.sh under the staging directory, then checked it without sudo
+on Artemisia.
+
+bash -n "$work/activate.sh"
+bash "$work/activate.sh" --check
+
+The following Windows PowerShell command requested sudo in the remote terminal.
+
+ssh.exe -t sbanaka@artemisia.ece.ncsu.edu 'bash /home/sbanaka/dlb-install-8.14.0.Zt43vb/activate.sh'
+
+The script temporarily prevented automatic binding of 0000:f5:00.0 by setting
+its driver_override to "none", loaded dlb2.ko with insmod, and cleared the
+temporary override. It included an explicit bind as a fallback if 0000:78:00.0
+did not bind automatically. It resolved /dev/dlb0 from the PCI device and used
+setfacl to give sbanaka read/write access. The full script follows below.
+
+0000:78:00.0 bound to dlb2. /dev/dlb0 is readable and writable by sbanaka.
+
+5. Verify the binding and run the four-event smoke test (Artemisia, Bash)
+
+work=/home/sbanaka/dlb-install-8.14.0.Zt43vb
+node=$(cat "$work/device.path")
+library=$(cat "$work/library.path")
+run=$(mktemp -d "$work/smoke.XXXXXX")
+lspci -Dnnk -d 8086:2710
+getfacl -c -- "$node"
+LD_LIBRARY_PATH="$library" timeout --kill-after=5s 20s "$work/order_bench" --device 0 \
+    --mode both --batch 4 --trials 1 --csv "$run/smoke.csv" 2>&1 | tee "$run/smoke.log"
+
+This run saved results in smoke.cB2pN9. The lspci output showed dlb2 on
+0000:78:00.0, with 0000:f5:00.0 still unbound. Ordered output was 0,1,2,3.
+Unordered output was 3,2,1,0, with three results arriving early.
+
+Appendix. Original Artemisia files
+==================================
+
+--- activate.sh ---
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+fail() {
+    printf '%s\n' "$1" >&2
+    exit 1
+}
+
+work=$(dirname -- "$(realpath -- "$0")")
+module=$(cat "$work/module.path")
+selected=0000:78:00.0
+other=0000:f5:00.0
+pci=/sys/bus/pci/devices
+stop_other_probe="$pci/$other/driver_override"
+account=$(id -un)
+
+[[ "$account" == sbanaka ]] || fail 'Run this under the sbanaka account.'
+[[ "$(uname -r)" == 6.17.8-1.el9.elrepo.x86_64 ]] || fail 'The running kernel changed. Rebuild first.'
+printf '%s  %s\n' 5d1ba6e12ae6e648dc1b65a2bb03abfbf249cadee56abccdc14a3101851fb521 "$module" | sha256sum --check --strict
+
+for device in "$selected" "$other"; do
+    [[ "$(cat "$pci/$device/vendor")" == 0x8086 &&
+       "$(cat "$pci/$device/device")" == 0x2710 &&
+       "$(cat "$pci/$device/sriov_numvfs")" == 0 ]] ||
+        fail "The PCI device or VF configuration changed for $device."
+done
+
+driver=$(readlink "$pci/$selected/driver" || true)
+[[ -z "$driver" || "$driver" == */dlb2 ]] || fail "$selected already belongs to a different driver."
+if [[ ! -d /sys/bus/pci/drivers/dlb2 ]]; then
+    [[ ! -L "$pci/$other/driver" && "$(cat "$stop_other_probe")" == '(null)' ]] ||
+        fail "The binding or override changed for $other."
+fi
+
+if [[ "${1:-}" == --check ]]; then
+    printf 'Activation preflight passed for %s.\n' "$selected"
+    exit 0
+fi
+
+printf 'Loading Intel DLB 8.14.0 for %s for the current boot.\n' "$selected"
+sudo -p '[sudo on Artemisia] Password for %u: ' -v
+
+if [[ ! -d /sys/bus/pci/drivers/dlb2 ]]; then
+    restore_override() {
+        printf '\n' | sudo -n tee "$stop_other_probe" >/dev/null
+    }
+    trap restore_override EXIT
+    printf 'none\n' | sudo -n tee "$stop_other_probe" >/dev/null
+    sudo -n insmod "$module"
+    restore_override
+    trap - EXIT
+fi
+
+if [[ ! -L "$pci/$selected/driver" ]]; then
+    printf '%s\n' "$selected" | sudo -n tee /sys/bus/pci/drivers/dlb2/bind >/dev/null
+fi
+[[ "$(readlink -f "$pci/$selected/driver")" == /sys/bus/pci/drivers/dlb2 ]] ||
+    fail "$selected did not bind to dlb2."
+
+selected_path=$(readlink -f "$pci/$selected")
+node=
+for attempt in {1..10}; do
+    for entry in /sys/class/dlb2/dlb[0-9]*; do
+        [[ -e "$entry/device" && "$(readlink -f "$entry/device")" == "$selected_path" ]] || continue
+        candidate="/dev/${entry##*/}"
+        if [[ -c "$candidate" ]]; then
+            node=$candidate
+            break 2
+        fi
+    done
+    sleep 1
+done
+[[ -n "$node" ]] || fail "dlb2 bound to $selected but its character device did not appear."
+
+sudo -n setfacl -m "u:$account:rw" "$node"
+[[ -r "$node" && -w "$node" ]] || fail "Could not verify account permissions for $node."
+printf '%s\n' "$node" > "$work/device.path"
+printf '%s bound to dlb2. %s is readable and writable by %s.\n' "$selected" "$node" "$account"
+
+--- driver-build.log ---
+make -C /lib/modules/6.17.8-1.el9.elrepo.x86_64/build M=/home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/driver/dlb2 CONFIG_INTEL_DLB2=m modules
+make[1]: Entering directory '/usr/src/kernels/6.17.8-1.el9.elrepo.x86_64'
+make[2]: Entering directory '/home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/driver/dlb2'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-11)
+  You are using:           gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-17)
+  CC [M]  dlb2_main.o
+  CC [M]  dlb2_file.o
+  CC [M]  dlb2_ioctl.o
+  CC [M]  base/dlb2_resource.o
+  CC [M]  base/dlb2_migration.o
+  CC [M]  dlb2_pf_ops.o
+  CC [M]  dlb2_intr.o
+  CC [M]  dlb2_dp.o
+  CC [M]  dlb2_sriov.o
+  CC [M]  dlb2_vf_ops.o
+  CC [M]  dlb2_vdcm.o
+  CC [M]  dlb2_perf.o
+  CC [M]  dlb2_vdcm_lm.o
+  CC [M]  dlb2_sdev.o
+  LD [M]  dlb2.o
+  MODPOST Module.symvers
+  CC [M]  dlb2.mod.o
+  CC [M]  .module-common.o
+  LD [M]  dlb2.ko
+  BTF [M] dlb2.ko
+Skipping BTF generation for dlb2.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/driver/dlb2'
+make[1]: Leaving directory '/usr/src/kernels/6.17.8-1.el9.elrepo.x86_64'
+
+--- library-build.log ---
+copying dlb2_user.h, please make sure the driver was built.
+Compiling build/dlb.o
+Compiling build/dlb2_ioctl.o
+Linking libdlb.so
+Generating libdlb.a
+
+--- module.path ---
+/home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/driver/dlb2/dlb2.ko
+
+--- library.path ---
+/home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/libdlb
+
+--- device.path ---
+/dev/dlb0
+
+--- smoke.cB2pN9/smoke.log ---
+mode=ordered device=/dev/dlb0 domain=31 batch=4 ports=6 cq_depth=8 history_per_port=16 ldb_or_combined_credits=384 combined=0 seq_numbers=64
+ordered: 1 complete trials; payloads validated; restored order validated
+mode=unordered device=/dev/dlb0 domain=31 batch=4 ports=6 cq_depth=8 history_per_port=16 ldb_or_combined_credits=384 combined=0 seq_numbers=0
+unordered: 1 complete trials; payloads validated; no order guarantee asserted

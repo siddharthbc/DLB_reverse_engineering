@@ -1,0 +1,107 @@
+﻿[
+    {
+        "Host":  "charnwood",
+        "Exit":  0,
+        "CPU":  "Intel(R) Core(TM) i7-6700 CPU @ 3.40GHz",
+        "AMX":  [
+
+                ],
+        "Devices":  [
+
+                    ],
+        "Nodes":  [
+
+                  ],
+        "Detail":  null
+    },
+    {
+        "Host":  "crux",
+        "Exit":  0,
+        "CPU":  "Intel(R) Core(TM) i7-9700 CPU @ 3.00GHz",
+        "AMX":  [
+
+                ],
+        "Devices":  [
+
+                    ],
+        "Nodes":  [
+
+                  ],
+        "Detail":  null
+    },
+    {
+        "Host":  "ookay",
+        "Exit":  0,
+        "CPU":  "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz",
+        "AMX":  [
+
+                ],
+        "Devices":  [
+
+                    ],
+        "Nodes":  [
+
+                  ],
+        "Detail":  null
+    },
+    {
+        "Host":  "skylark",
+        "Exit":  0,
+        "CPU":  "AMD EPYC 7532 32-Core Processor",
+        "AMX":  [
+
+                ],
+        "Devices":  [
+
+                    ],
+        "Nodes":  [
+
+                  ],
+        "Detail":  null
+    },
+    {
+        "Host":  "sunbird",
+        "Exit":  0,
+        "CPU":  "Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz",
+        "AMX":  [
+
+                ],
+        "Devices":  [
+
+                    ],
+        "Nodes":  [
+
+                  ],
+        "Detail":  null
+    },
+    {
+        "Host":  "thunderbird",
+        "Exit":  0,
+        "CPU":  "",
+        "AMX":  [
+
+                ],
+        "Devices":  [
+
+                    ],
+        "Nodes":  [
+
+                  ],
+        "Detail":  null
+    },
+    {
+        "Host":  "upgrade",
+        "Exit":  0,
+        "CPU":  "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+        "AMX":  [
+
+                ],
+        "Devices":  [
+
+                    ],
+        "Nodes":  [
+
+                  ],
+        "Detail":  null
+    }
+]

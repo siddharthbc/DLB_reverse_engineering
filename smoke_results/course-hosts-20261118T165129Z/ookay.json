@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "hostname": "ookay.ece.ncsu.edu",
+  "os": "Linux",
+  "kernel": "6.8.0-100-generic",
+  "effective_uid": 475205,
+  "permission_identity": "effective IDs",
+  "roots": {
+    "sysfs": "/sys",
+    "proc": "/proc",
+    "dev": "/dev"
+  },
+  "cpu": {
+    "models": [
+      "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz"
+    ],
+    "logical_cpus_in_proc": 8,
+    "amx_flags_on_any_cpu": [],
+    "amx_flags_on_every_cpu": [],
+    "amx_execution_tested": false
+  },
+  "dlb_devices": [],
+  "device_nodes": [],
+  "warnings": [],
+  "pci_id_reference": "https://github.com/DPDK/dpdk/blob/v25.11/drivers/event/dlb2/pf/base/dlb2_hw_types.h",
+  "notes": [
+    "Presence and permission checks do not prove usability. Device nodes are never opened; driver APIs, domain resources, ownership, IOMMU-group viability, container/LSM policy, and runtime library compatibility are not tested.",
+    "AMX flags do not prove this process has tile-state permission or can execute AMX.",
+    "No matching PCI function means no recognized DLB is visible in this sysfs view; hardware may be hidden, disabled, unassigned to this VM/container, or a different generation.",
+    "DLB node names are not assumed to identify PCI functions. Only sysfs-linked nodes are associated; VFIO control nodes are shared infrastructure."
+  ]
+}
