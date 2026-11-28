@@ -1,0 +1,26 @@
+Started: 2026-11-20T14:34:41-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: sbanaka
+Device: /dev/dlb0, PCI 0000:78:00.0 (NUMA node 0), Intel DLB 8.14.0
+Driver CPU: 22   Observer CPU: 20
+Schedule: 10,50,25,64,5,40,20,60   Plateau ms: 300   Observer poll ms: 6000
+3401475b74e1a68c8218d82810eb72c434507e52ccc5b9233482adbf33fddc15  share_probe.c
+95beef5f2a05c02ff94f2fb1a1a895b2c741045d12966a6fa9adc0dc9a43a488  share_probe
+53651080d6b72db7f767442352467d4569a5f66a0bebb542af7b26b0f1d70737  run_share.sh
+a33c3e640189f21f8b6488df9b3821ffb184a68d42580572d4228c0e2c080357  /home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/libdlb/libdlb.so
+Sequence numbers before: group0=64 group1=64
+
+Driver in_queue (observer target): 30
+--- driver.log ---
+role=driver device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+waveform of 8 plateaus, 300 ms each, on in_queue=30
+waveform complete
+--- observer.log ---
+role=observer device=/dev/dlb0 domain=30 in_queue=28 out_queue=29 tx=8 sink=15 worker0=6 worker1=13 sn_group=0 seq_numbers=64 credits=256 combined=0
+sweep: 34 of 34 queue IDs readable, 32 of them not owned by this process
+raw read latency about 0.640 us/read over 1000 reads
+target queue 30: last read count=0 limit=0 (errno 0)
+Sequence numbers after: group0=64 group1=64
+Free domains after: 32/32
+Finished: 2026-11-20T14:34:48-05:00

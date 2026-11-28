@@ -1,0 +1,4 @@
+role=observer device=/dev/dlb0 domain=30 in_queue=28 out_queue=29 tx=8 sink=15 worker0=6 worker1=13 sn_group=0 seq_numbers=64 credits=256 combined=0
+sweep: 34 of 34 queue IDs readable, 32 of them not owned by this process
+raw read latency about 0.640 us/read over 1000 reads
+target queue 30: last read count=0 limit=0 (errno 0)
