@@ -1,0 +1,7 @@
+batch,mode,trials,submission_order_trials,reverse_order_trials,trials_with_early_results,early_events,first_result_median_us,first_result_p25_us,first_result_p75_us,median_event_latency_median_us,median_event_latency_p25_us,median_event_latency_p75_us
+2,ordered,30,30,0,0,0,25.893,25.858,25.952,23.852,23.826,23.884
+2,unordered,30,0,30,30,30,5.720,5.683,5.770,13.662,13.640,13.685
+4,ordered,30,30,0,0,0,31.291,31.107,31.467,26.756,26.732,26.942
+4,unordered,30,0,30,30,90,10.534,10.456,10.618,6.147,6.107,6.172
+8,ordered,30,30,0,0,0,41.402,41.343,41.565,32.406,32.343,32.461
+8,unordered,30,0,30,30,210,20.649,20.568,20.868,11.695,11.648,11.767
