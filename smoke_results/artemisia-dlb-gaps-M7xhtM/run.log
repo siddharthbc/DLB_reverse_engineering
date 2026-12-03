@@ -1,0 +1,57 @@
+Started: 2026-11-19T17:03:05-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: sbanaka
+Device: /dev/dlb0, PCI 0000:78:00.0 (NUMA node 0), Intel DLB 8.14.0
+Pinned logical CPU: 16, NUMA node0
+Logical CPUs on the same core: 16,72
+CPU use before the run: cpu16=0% cpu72=0%
+Sequence numbers per queue: group0=64 group1=64
+54226deaf4b4759112d57c63c234e07fa58d613aafc781a4ad7f3b18bcf6b1aa  reorder_bench.c
+596debb9a31ded000a22ed05c80edde6d54027f3f7e3fba94df745365f6be3c1  reorder_bench
+74f75b65ea8baa4b573c46c395b0338b38f3d6f44eb97602ffbf240fff4c3965  run_reorder.sh
+a33c3e640189f21f8b6488df9b3821ffb184a68d42580572d4228c0e2c080357  /home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/libdlb/libdlb.so
+
+Block 1 position 1
+./reorder_bench --device 0 --cpu 16 --trials 15 --block 1 --position 1 --experiment gaps --mode ordered --first-gap 0 --window-us 20 --csv b1-p001-gaps-ordered-first0.events.csv
+experiment=gaps mode=ordered device=/dev/dlb0 domain=31 ports=10 workers=8 cq_depth=8 history_per_port=16 ldb_or_combined_credits=640 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 first_gap=0 window_us=20
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 2
+./reorder_bench --device 0 --cpu 16 --trials 15 --block 1 --position 2 --experiment gaps --mode unordered --first-gap 0 --window-us 20 --csv b1-p002-gaps-unordered-first0.events.csv
+experiment=gaps mode=unordered device=/dev/dlb0 domain=31 ports=10 workers=8 cq_depth=8 history_per_port=16 ldb_or_combined_credits=640 combined=0 sn_group=-1 seq_numbers=0 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=512 out_queue_inflight_limit=512 first_gap=0 window_us=20
+unordered: 15 complete trials; payloads validated; no order guarantee asserted
+
+Block 1 position 3
+./reorder_bench --device 0 --cpu 16 --trials 15 --block 1 --position 3 --experiment gaps --mode ordered --first-gap 4 --window-us 20 --csv b1-p003-gaps-ordered-first4.events.csv
+experiment=gaps mode=ordered device=/dev/dlb0 domain=31 ports=10 workers=8 cq_depth=8 history_per_port=16 ldb_or_combined_credits=640 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 first_gap=4 window_us=20
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 4
+./reorder_bench --device 0 --cpu 16 --trials 15 --block 1 --position 4 --experiment gaps --mode unordered --first-gap 4 --window-us 20 --csv b1-p004-gaps-unordered-first4.events.csv
+experiment=gaps mode=unordered device=/dev/dlb0 domain=31 ports=10 workers=8 cq_depth=8 history_per_port=16 ldb_or_combined_credits=640 combined=0 sn_group=-1 seq_numbers=0 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=512 out_queue_inflight_limit=512 first_gap=4 window_us=20
+unordered: 15 complete trials; payloads validated; no order guarantee asserted
+
+Block 2 position 5
+./reorder_bench --device 0 --cpu 16 --trials 15 --block 2 --position 5 --experiment gaps --mode unordered --first-gap 4 --window-us 20 --csv b2-p005-gaps-unordered-first4.events.csv
+experiment=gaps mode=unordered device=/dev/dlb0 domain=31 ports=10 workers=8 cq_depth=8 history_per_port=16 ldb_or_combined_credits=640 combined=0 sn_group=-1 seq_numbers=0 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=512 out_queue_inflight_limit=512 first_gap=4 window_us=20
+unordered: 15 complete trials; payloads validated; no order guarantee asserted
+
+Block 2 position 6
+./reorder_bench --device 0 --cpu 16 --trials 15 --block 2 --position 6 --experiment gaps --mode ordered --first-gap 4 --window-us 20 --csv b2-p006-gaps-ordered-first4.events.csv
+experiment=gaps mode=ordered device=/dev/dlb0 domain=31 ports=10 workers=8 cq_depth=8 history_per_port=16 ldb_or_combined_credits=640 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 first_gap=4 window_us=20
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 7
+./reorder_bench --device 0 --cpu 16 --trials 15 --block 2 --position 7 --experiment gaps --mode unordered --first-gap 0 --window-us 20 --csv b2-p007-gaps-unordered-first0.events.csv
+experiment=gaps mode=unordered device=/dev/dlb0 domain=31 ports=10 workers=8 cq_depth=8 history_per_port=16 ldb_or_combined_credits=640 combined=0 sn_group=-1 seq_numbers=0 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=512 out_queue_inflight_limit=512 first_gap=0 window_us=20
+unordered: 15 complete trials; payloads validated; no order guarantee asserted
+
+Block 2 position 8
+./reorder_bench --device 0 --cpu 16 --trials 15 --block 2 --position 8 --experiment gaps --mode ordered --first-gap 0 --window-us 20 --csv b2-p008-gaps-ordered-first0.events.csv
+experiment=gaps mode=ordered device=/dev/dlb0 domain=31 ports=10 workers=8 cq_depth=8 history_per_port=16 ldb_or_combined_credits=640 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 first_gap=0 window_us=20
+ordered: 15 complete trials; payloads validated; restored order validated
+
+CPU use after the run: cpu16=2% cpu72=0%
+Sequence numbers per queue after the run: group0=64 group1=64
+Finished: 2026-11-19T17:03:09-05:00

@@ -1,0 +1,5 @@
+mode,first_gap_forwarded,window_us,trials,results_while_both_gaps_open,results_after_first_gap_closed,results_after_second_gap_closed,trials_with_this_pattern,delivery_order,trials_with_this_order,trials_in_submission_order,queue_inflight_after_window1,queue_inflight_after_window2,queue_inflight_at_end,first_result_after_first_gap_us,last_result_after_first_gap_us,first_result_after_second_gap_us,last_result_after_second_gap_us,measured_window_us,retries
+ordered,0,200,30,-,0 1 2 3,4 5 6 7,30,0 1 2 3 4 5 6 7,30,30,8,4,0,0.73 (0.71-0.73),1.19 (1.18-1.20),0.69 (0.68-0.69),1.15 (1.15-1.16),200.07 (200.06-200.08),0
+unordered,0,200,30,1 2 3 5 6 7,0,4,30,7 6 5 3 2 1 0 4,30,0,2,1,0,0.63 (0.63-0.64),0.63 (0.63-0.64),0.62 (0.61-0.64),0.62 (0.61-0.64),200.06 (200.05-200.07),0
+ordered,4,200,30,-,-,0 1 2 3 4 5 6 7,30,0 1 2 3 4 5 6 7,30,30,8,8,0,,,0.74 (0.70-0.75),2.02 (1.98-2.04),200.06 (200.05-200.08),0
+unordered,4,200,30,1 2 3 5 6 7,4,0,30,7 6 5 3 2 1 4 0,30,0,2,1,0,0.65 (0.64-0.66),0.65 (0.64-0.66),0.65 (0.62-0.66),0.65 (0.62-0.66),200.07 (200.05-200.08),0

@@ -1,0 +1,11 @@
+forward_order,hold_us,mode,trials,measured_hold_median_us,first_result_median_us,first_result_p25_us,first_result_p75_us,trials_with_early_results,early_events
+submission,0,ordered,30,0.0,10.642,10.5985,10.82925,,
+submission,0,unordered,30,0.0,10.7835,10.556,10.83375,,
+reverse,0,ordered,30,0.0225,11.032,10.994,11.15225,,
+reverse,0,unordered,30,0.024,10.929,10.85225,11.16475,,
+reverse,5,ordered,30,5.085,16.1905,16.06325,16.262,0,0
+reverse,5,unordered,30,5.079,10.6285,10.59375,10.6755,30,90
+reverse,20,ordered,30,20.0905,32.7665,31.17725,32.932,0,0
+reverse,20,unordered,30,20.0825,10.8505,10.6215,10.9005,30,90
+reverse,50,ordered,30,50.0815,61.3295,61.1235,61.5575,0,0
+reverse,50,unordered,30,50.085,10.6895,10.63025,10.7835,30,90
