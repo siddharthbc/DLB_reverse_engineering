@@ -1,0 +1,30 @@
+--- a/libdlb/dlb2_ioctl.c
++++ b/libdlb/dlb2_ioctl.c
+@@ -5,6 +5,7 @@
+ #include <errno.h>
+ #include <string.h>
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <sys/ioctl.h>
+ 
+ #include "dlb2_ioctl.h"
+@@ -138,6 +139,19 @@
+          */
+         ioctl_args.num_qid_inflights = NUM_QID_INFLIGHTS / 4;
+ 
++    /* Course experiment only; not part of Intel's release. An ordered queue may
++     * take a limit on scheduled outstanding events that is lower than its
++     * sequence-number count. With DLB_TEST_QID_INFLIGHTS unset, or set to a
++     * value the driver would reject, the library behaves as released.
++     */
++    if (args->num_sequence_numbers > 0) {
++        const char *text = getenv("DLB_TEST_QID_INFLIGHTS");
++        unsigned long limit = text ? strtoul(text, NULL, 10) : 0;
++
++        if (limit > 0 && limit <= args->num_sequence_numbers)
++            ioctl_args.num_qid_inflights = limit;
++    }
++
+     ret = ioctl(fd, DLB2_IOC_CREATE_LDB_QUEUE, (unsigned long) &ioctl_args);
+ 
+     DLB2_LOG_IOCTL_ERROR(ret, ioctl_args.response.status);

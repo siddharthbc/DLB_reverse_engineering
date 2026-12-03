@@ -1,0 +1,544 @@
+Started: 2026-11-20T12:25:27-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: sbanaka
+Device: /dev/dlb0, PCI 0000:78:00.0 (NUMA node 0), Intel DLB 8.14.0
+Pinned logical CPU: 22, NUMA node0
+Logical CPUs on the same core: 22,78
+CPU use before the run: cpu22=4% cpu78=0%
+Plan: scheduled-event limits unset 48 32 16 on a queue with 64 sequence numbers; offered sizes 15 16 17 31 32 33 47 48 49 63 64 65 96
+Initial state: group0=64 group1=64 free_slots_group0=16/16 free_slots_group1=16/16 free_domains=32/32
+54226deaf4b4759112d57c63c234e07fa58d613aafc781a4ad7f3b18bcf6b1aa  reorder_bench.c
+596debb9a31ded000a22ed05c80edde6d54027f3f7e3fba94df745365f6be3c1  reorder_bench
+722d2debfb41c81ef8ac9ee46dc59b4880423bbe70cf739b5d009053389f35b6  run_reorder_limit.sh
+b30af51fa9cad6425120e444e8e9ca253f634592b2cf73240853f9dd8cd53009  libdlb-qid-inflight-limit.patch
+Stock library:
+d1cfa875bbc9d05967d6fcf1b55b86ae167c7255240aebbe02102f121cc50016  /home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/libdlb/dlb2_ioctl.c
+a33c3e640189f21f8b6488df9b3821ffb184a68d42580572d4228c0e2c080357  /home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/libdlb/libdlb.so
+Patched library (used for every run below):
+c8216485d4f09570c9f01d5c5ea4e4f2c7af6f83562550d1df661ff23133d0b5  /home/sbanaka/dlb-install-8.14.0.Zt43vb/reorder-limit.lJIX09/libdlb/dlb2_ioctl.c
+07e06cbb04002cd5f2c199a85ee09f8a408390fe25388ce4896e25987c29c8d9  /home/sbanaka/dlb-install-8.14.0.Zt43vb/reorder-limit.lJIX09/libdlb/libdlb.so
+
+Block 1 position 1
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 1 --experiment window --mode ordered --event0 hold --total 15 --csv limit-unset/parts/b1-p001-limit-unset-n15.events.csv --trials-csv limit-unset/parts/b1-p001-limit-unset-n15.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=15 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 2
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 2 --experiment window --mode ordered --event0 hold --total 16 --csv limit-unset/parts/b1-p002-limit-unset-n16.events.csv --trials-csv limit-unset/parts/b1-p002-limit-unset-n16.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=16 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 3
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 3 --experiment window --mode ordered --event0 hold --total 17 --csv limit-unset/parts/b1-p003-limit-unset-n17.events.csv --trials-csv limit-unset/parts/b1-p003-limit-unset-n17.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=17 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 4
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 4 --experiment window --mode ordered --event0 hold --total 31 --csv limit-unset/parts/b1-p004-limit-unset-n31.events.csv --trials-csv limit-unset/parts/b1-p004-limit-unset-n31.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=31 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 5
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 5 --experiment window --mode ordered --event0 hold --total 32 --csv limit-unset/parts/b1-p005-limit-unset-n32.events.csv --trials-csv limit-unset/parts/b1-p005-limit-unset-n32.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=32 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 6
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 6 --experiment window --mode ordered --event0 hold --total 33 --csv limit-unset/parts/b1-p006-limit-unset-n33.events.csv --trials-csv limit-unset/parts/b1-p006-limit-unset-n33.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=33 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 7
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 7 --experiment window --mode ordered --event0 hold --total 47 --csv limit-unset/parts/b1-p007-limit-unset-n47.events.csv --trials-csv limit-unset/parts/b1-p007-limit-unset-n47.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=47 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 8
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 8 --experiment window --mode ordered --event0 hold --total 48 --csv limit-unset/parts/b1-p008-limit-unset-n48.events.csv --trials-csv limit-unset/parts/b1-p008-limit-unset-n48.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=48 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 9
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 9 --experiment window --mode ordered --event0 hold --total 49 --csv limit-unset/parts/b1-p009-limit-unset-n49.events.csv --trials-csv limit-unset/parts/b1-p009-limit-unset-n49.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=49 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 10
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 10 --experiment window --mode ordered --event0 hold --total 63 --csv limit-unset/parts/b1-p010-limit-unset-n63.events.csv --trials-csv limit-unset/parts/b1-p010-limit-unset-n63.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=63 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 11
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 11 --experiment window --mode ordered --event0 hold --total 64 --csv limit-unset/parts/b1-p011-limit-unset-n64.events.csv --trials-csv limit-unset/parts/b1-p011-limit-unset-n64.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=64 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 12
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 12 --experiment window --mode ordered --event0 hold --total 65 --csv limit-unset/parts/b1-p012-limit-unset-n65.events.csv --trials-csv limit-unset/parts/b1-p012-limit-unset-n65.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=65 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 13
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 13 --experiment window --mode ordered --event0 hold --total 96 --csv limit-unset/parts/b1-p013-limit-unset-n96.events.csv --trials-csv limit-unset/parts/b1-p013-limit-unset-n96.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=96 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 14
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 14 --experiment window --mode ordered --event0 hold --total 15 --csv limit-48/parts/b1-p014-limit-48-n15.events.csv --trials-csv limit-48/parts/b1-p014-limit-48-n15.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=15 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 15
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 15 --experiment window --mode ordered --event0 hold --total 16 --csv limit-48/parts/b1-p015-limit-48-n16.events.csv --trials-csv limit-48/parts/b1-p015-limit-48-n16.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=16 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 16
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 16 --experiment window --mode ordered --event0 hold --total 17 --csv limit-48/parts/b1-p016-limit-48-n17.events.csv --trials-csv limit-48/parts/b1-p016-limit-48-n17.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=17 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 17
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 17 --experiment window --mode ordered --event0 hold --total 31 --csv limit-48/parts/b1-p017-limit-48-n31.events.csv --trials-csv limit-48/parts/b1-p017-limit-48-n31.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=31 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 18
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 18 --experiment window --mode ordered --event0 hold --total 32 --csv limit-48/parts/b1-p018-limit-48-n32.events.csv --trials-csv limit-48/parts/b1-p018-limit-48-n32.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=32 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 19
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 19 --experiment window --mode ordered --event0 hold --total 33 --csv limit-48/parts/b1-p019-limit-48-n33.events.csv --trials-csv limit-48/parts/b1-p019-limit-48-n33.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=33 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 20
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 20 --experiment window --mode ordered --event0 hold --total 47 --csv limit-48/parts/b1-p020-limit-48-n47.events.csv --trials-csv limit-48/parts/b1-p020-limit-48-n47.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=47 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 21
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 21 --experiment window --mode ordered --event0 hold --total 48 --csv limit-48/parts/b1-p021-limit-48-n48.events.csv --trials-csv limit-48/parts/b1-p021-limit-48-n48.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=48 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 22
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 22 --experiment window --mode ordered --event0 hold --total 49 --csv limit-48/parts/b1-p022-limit-48-n49.events.csv --trials-csv limit-48/parts/b1-p022-limit-48-n49.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=49 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 23
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 23 --experiment window --mode ordered --event0 hold --total 63 --csv limit-48/parts/b1-p023-limit-48-n63.events.csv --trials-csv limit-48/parts/b1-p023-limit-48-n63.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=63 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 24
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 24 --experiment window --mode ordered --event0 hold --total 64 --csv limit-48/parts/b1-p024-limit-48-n64.events.csv --trials-csv limit-48/parts/b1-p024-limit-48-n64.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=64 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 25
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 25 --experiment window --mode ordered --event0 hold --total 65 --csv limit-48/parts/b1-p025-limit-48-n65.events.csv --trials-csv limit-48/parts/b1-p025-limit-48-n65.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=65 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 26
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 26 --experiment window --mode ordered --event0 hold --total 96 --csv limit-48/parts/b1-p026-limit-48-n96.events.csv --trials-csv limit-48/parts/b1-p026-limit-48-n96.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=96 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 27
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 27 --experiment window --mode ordered --event0 hold --total 15 --csv limit-32/parts/b1-p027-limit-32-n15.events.csv --trials-csv limit-32/parts/b1-p027-limit-32-n15.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=15 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 28
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 28 --experiment window --mode ordered --event0 hold --total 16 --csv limit-32/parts/b1-p028-limit-32-n16.events.csv --trials-csv limit-32/parts/b1-p028-limit-32-n16.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=16 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 29
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 29 --experiment window --mode ordered --event0 hold --total 17 --csv limit-32/parts/b1-p029-limit-32-n17.events.csv --trials-csv limit-32/parts/b1-p029-limit-32-n17.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=17 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 30
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 30 --experiment window --mode ordered --event0 hold --total 31 --csv limit-32/parts/b1-p030-limit-32-n31.events.csv --trials-csv limit-32/parts/b1-p030-limit-32-n31.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=31 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 31
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 31 --experiment window --mode ordered --event0 hold --total 32 --csv limit-32/parts/b1-p031-limit-32-n32.events.csv --trials-csv limit-32/parts/b1-p031-limit-32-n32.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=32 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 32
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 32 --experiment window --mode ordered --event0 hold --total 33 --csv limit-32/parts/b1-p032-limit-32-n33.events.csv --trials-csv limit-32/parts/b1-p032-limit-32-n33.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=33 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 33
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 33 --experiment window --mode ordered --event0 hold --total 47 --csv limit-32/parts/b1-p033-limit-32-n47.events.csv --trials-csv limit-32/parts/b1-p033-limit-32-n47.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=47 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 34
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 34 --experiment window --mode ordered --event0 hold --total 48 --csv limit-32/parts/b1-p034-limit-32-n48.events.csv --trials-csv limit-32/parts/b1-p034-limit-32-n48.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=48 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 35
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 35 --experiment window --mode ordered --event0 hold --total 49 --csv limit-32/parts/b1-p035-limit-32-n49.events.csv --trials-csv limit-32/parts/b1-p035-limit-32-n49.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=49 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 36
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 36 --experiment window --mode ordered --event0 hold --total 63 --csv limit-32/parts/b1-p036-limit-32-n63.events.csv --trials-csv limit-32/parts/b1-p036-limit-32-n63.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=63 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 37
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 37 --experiment window --mode ordered --event0 hold --total 64 --csv limit-32/parts/b1-p037-limit-32-n64.events.csv --trials-csv limit-32/parts/b1-p037-limit-32-n64.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=64 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 38
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 38 --experiment window --mode ordered --event0 hold --total 65 --csv limit-32/parts/b1-p038-limit-32-n65.events.csv --trials-csv limit-32/parts/b1-p038-limit-32-n65.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=65 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 39
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 39 --experiment window --mode ordered --event0 hold --total 96 --csv limit-32/parts/b1-p039-limit-32-n96.events.csv --trials-csv limit-32/parts/b1-p039-limit-32-n96.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=96 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 40
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 40 --experiment window --mode ordered --event0 hold --total 15 --csv limit-16/parts/b1-p040-limit-16-n15.events.csv --trials-csv limit-16/parts/b1-p040-limit-16-n15.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=15 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 41
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 41 --experiment window --mode ordered --event0 hold --total 16 --csv limit-16/parts/b1-p041-limit-16-n16.events.csv --trials-csv limit-16/parts/b1-p041-limit-16-n16.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=16 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 42
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 42 --experiment window --mode ordered --event0 hold --total 17 --csv limit-16/parts/b1-p042-limit-16-n17.events.csv --trials-csv limit-16/parts/b1-p042-limit-16-n17.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=17 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 43
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 43 --experiment window --mode ordered --event0 hold --total 31 --csv limit-16/parts/b1-p043-limit-16-n31.events.csv --trials-csv limit-16/parts/b1-p043-limit-16-n31.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=31 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 44
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 44 --experiment window --mode ordered --event0 hold --total 32 --csv limit-16/parts/b1-p044-limit-16-n32.events.csv --trials-csv limit-16/parts/b1-p044-limit-16-n32.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=32 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 45
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 45 --experiment window --mode ordered --event0 hold --total 33 --csv limit-16/parts/b1-p045-limit-16-n33.events.csv --trials-csv limit-16/parts/b1-p045-limit-16-n33.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=33 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 46
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 46 --experiment window --mode ordered --event0 hold --total 47 --csv limit-16/parts/b1-p046-limit-16-n47.events.csv --trials-csv limit-16/parts/b1-p046-limit-16-n47.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=47 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 47
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 47 --experiment window --mode ordered --event0 hold --total 48 --csv limit-16/parts/b1-p047-limit-16-n48.events.csv --trials-csv limit-16/parts/b1-p047-limit-16-n48.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=48 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 48
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 48 --experiment window --mode ordered --event0 hold --total 49 --csv limit-16/parts/b1-p048-limit-16-n49.events.csv --trials-csv limit-16/parts/b1-p048-limit-16-n49.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=49 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 49
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 49 --experiment window --mode ordered --event0 hold --total 63 --csv limit-16/parts/b1-p049-limit-16-n63.events.csv --trials-csv limit-16/parts/b1-p049-limit-16-n63.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=63 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 50
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 50 --experiment window --mode ordered --event0 hold --total 64 --csv limit-16/parts/b1-p050-limit-16-n64.events.csv --trials-csv limit-16/parts/b1-p050-limit-16-n64.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=64 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 51
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 51 --experiment window --mode ordered --event0 hold --total 65 --csv limit-16/parts/b1-p051-limit-16-n65.events.csv --trials-csv limit-16/parts/b1-p051-limit-16-n65.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=65 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 1 position 52
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 1 --position 52 --experiment window --mode ordered --event0 hold --total 96 --csv limit-16/parts/b1-p052-limit-16-n96.events.csv --trials-csv limit-16/parts/b1-p052-limit-16-n96.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=96 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 53
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 53 --experiment window --mode ordered --event0 hold --total 96 --csv limit-16/parts/b2-p053-limit-16-n96.events.csv --trials-csv limit-16/parts/b2-p053-limit-16-n96.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=96 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 54
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 54 --experiment window --mode ordered --event0 hold --total 65 --csv limit-16/parts/b2-p054-limit-16-n65.events.csv --trials-csv limit-16/parts/b2-p054-limit-16-n65.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=65 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 55
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 55 --experiment window --mode ordered --event0 hold --total 64 --csv limit-16/parts/b2-p055-limit-16-n64.events.csv --trials-csv limit-16/parts/b2-p055-limit-16-n64.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=64 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 56
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 56 --experiment window --mode ordered --event0 hold --total 63 --csv limit-16/parts/b2-p056-limit-16-n63.events.csv --trials-csv limit-16/parts/b2-p056-limit-16-n63.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=63 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 57
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 57 --experiment window --mode ordered --event0 hold --total 49 --csv limit-16/parts/b2-p057-limit-16-n49.events.csv --trials-csv limit-16/parts/b2-p057-limit-16-n49.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=49 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 58
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 58 --experiment window --mode ordered --event0 hold --total 48 --csv limit-16/parts/b2-p058-limit-16-n48.events.csv --trials-csv limit-16/parts/b2-p058-limit-16-n48.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=48 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 59
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 59 --experiment window --mode ordered --event0 hold --total 47 --csv limit-16/parts/b2-p059-limit-16-n47.events.csv --trials-csv limit-16/parts/b2-p059-limit-16-n47.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=47 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 60
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 60 --experiment window --mode ordered --event0 hold --total 33 --csv limit-16/parts/b2-p060-limit-16-n33.events.csv --trials-csv limit-16/parts/b2-p060-limit-16-n33.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=33 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 61
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 61 --experiment window --mode ordered --event0 hold --total 32 --csv limit-16/parts/b2-p061-limit-16-n32.events.csv --trials-csv limit-16/parts/b2-p061-limit-16-n32.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=32 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 62
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 62 --experiment window --mode ordered --event0 hold --total 31 --csv limit-16/parts/b2-p062-limit-16-n31.events.csv --trials-csv limit-16/parts/b2-p062-limit-16-n31.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=31 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 63
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 63 --experiment window --mode ordered --event0 hold --total 17 --csv limit-16/parts/b2-p063-limit-16-n17.events.csv --trials-csv limit-16/parts/b2-p063-limit-16-n17.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=17 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 64
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 64 --experiment window --mode ordered --event0 hold --total 16 --csv limit-16/parts/b2-p064-limit-16-n16.events.csv --trials-csv limit-16/parts/b2-p064-limit-16-n16.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=16 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 65
+DLB_TEST_QID_INFLIGHTS=16 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 65 --experiment window --mode ordered --event0 hold --total 15 --csv limit-16/parts/b2-p065-limit-16-n15.events.csv --trials-csv limit-16/parts/b2-p065-limit-16-n15.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=16 out_queue_inflight_limit=512 total=15 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 66
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 66 --experiment window --mode ordered --event0 hold --total 96 --csv limit-32/parts/b2-p066-limit-32-n96.events.csv --trials-csv limit-32/parts/b2-p066-limit-32-n96.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=96 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 67
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 67 --experiment window --mode ordered --event0 hold --total 65 --csv limit-32/parts/b2-p067-limit-32-n65.events.csv --trials-csv limit-32/parts/b2-p067-limit-32-n65.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=65 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 68
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 68 --experiment window --mode ordered --event0 hold --total 64 --csv limit-32/parts/b2-p068-limit-32-n64.events.csv --trials-csv limit-32/parts/b2-p068-limit-32-n64.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=64 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 69
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 69 --experiment window --mode ordered --event0 hold --total 63 --csv limit-32/parts/b2-p069-limit-32-n63.events.csv --trials-csv limit-32/parts/b2-p069-limit-32-n63.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=63 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 70
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 70 --experiment window --mode ordered --event0 hold --total 49 --csv limit-32/parts/b2-p070-limit-32-n49.events.csv --trials-csv limit-32/parts/b2-p070-limit-32-n49.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=49 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 71
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 71 --experiment window --mode ordered --event0 hold --total 48 --csv limit-32/parts/b2-p071-limit-32-n48.events.csv --trials-csv limit-32/parts/b2-p071-limit-32-n48.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=48 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 72
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 72 --experiment window --mode ordered --event0 hold --total 47 --csv limit-32/parts/b2-p072-limit-32-n47.events.csv --trials-csv limit-32/parts/b2-p072-limit-32-n47.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=47 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 73
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 73 --experiment window --mode ordered --event0 hold --total 33 --csv limit-32/parts/b2-p073-limit-32-n33.events.csv --trials-csv limit-32/parts/b2-p073-limit-32-n33.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=33 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 74
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 74 --experiment window --mode ordered --event0 hold --total 32 --csv limit-32/parts/b2-p074-limit-32-n32.events.csv --trials-csv limit-32/parts/b2-p074-limit-32-n32.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=32 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 75
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 75 --experiment window --mode ordered --event0 hold --total 31 --csv limit-32/parts/b2-p075-limit-32-n31.events.csv --trials-csv limit-32/parts/b2-p075-limit-32-n31.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=31 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 76
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 76 --experiment window --mode ordered --event0 hold --total 17 --csv limit-32/parts/b2-p076-limit-32-n17.events.csv --trials-csv limit-32/parts/b2-p076-limit-32-n17.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=17 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 77
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 77 --experiment window --mode ordered --event0 hold --total 16 --csv limit-32/parts/b2-p077-limit-32-n16.events.csv --trials-csv limit-32/parts/b2-p077-limit-32-n16.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=16 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 78
+DLB_TEST_QID_INFLIGHTS=32 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 78 --experiment window --mode ordered --event0 hold --total 15 --csv limit-32/parts/b2-p078-limit-32-n15.events.csv --trials-csv limit-32/parts/b2-p078-limit-32-n15.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=32 out_queue_inflight_limit=512 total=15 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 79
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 79 --experiment window --mode ordered --event0 hold --total 96 --csv limit-48/parts/b2-p079-limit-48-n96.events.csv --trials-csv limit-48/parts/b2-p079-limit-48-n96.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=96 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 80
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 80 --experiment window --mode ordered --event0 hold --total 65 --csv limit-48/parts/b2-p080-limit-48-n65.events.csv --trials-csv limit-48/parts/b2-p080-limit-48-n65.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=65 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 81
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 81 --experiment window --mode ordered --event0 hold --total 64 --csv limit-48/parts/b2-p081-limit-48-n64.events.csv --trials-csv limit-48/parts/b2-p081-limit-48-n64.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=64 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 82
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 82 --experiment window --mode ordered --event0 hold --total 63 --csv limit-48/parts/b2-p082-limit-48-n63.events.csv --trials-csv limit-48/parts/b2-p082-limit-48-n63.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=63 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 83
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 83 --experiment window --mode ordered --event0 hold --total 49 --csv limit-48/parts/b2-p083-limit-48-n49.events.csv --trials-csv limit-48/parts/b2-p083-limit-48-n49.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=49 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 84
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 84 --experiment window --mode ordered --event0 hold --total 48 --csv limit-48/parts/b2-p084-limit-48-n48.events.csv --trials-csv limit-48/parts/b2-p084-limit-48-n48.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=48 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 85
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 85 --experiment window --mode ordered --event0 hold --total 47 --csv limit-48/parts/b2-p085-limit-48-n47.events.csv --trials-csv limit-48/parts/b2-p085-limit-48-n47.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=47 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 86
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 86 --experiment window --mode ordered --event0 hold --total 33 --csv limit-48/parts/b2-p086-limit-48-n33.events.csv --trials-csv limit-48/parts/b2-p086-limit-48-n33.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=33 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 87
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 87 --experiment window --mode ordered --event0 hold --total 32 --csv limit-48/parts/b2-p087-limit-48-n32.events.csv --trials-csv limit-48/parts/b2-p087-limit-48-n32.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=32 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 88
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 88 --experiment window --mode ordered --event0 hold --total 31 --csv limit-48/parts/b2-p088-limit-48-n31.events.csv --trials-csv limit-48/parts/b2-p088-limit-48-n31.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=31 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 89
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 89 --experiment window --mode ordered --event0 hold --total 17 --csv limit-48/parts/b2-p089-limit-48-n17.events.csv --trials-csv limit-48/parts/b2-p089-limit-48-n17.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=17 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 90
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 90 --experiment window --mode ordered --event0 hold --total 16 --csv limit-48/parts/b2-p090-limit-48-n16.events.csv --trials-csv limit-48/parts/b2-p090-limit-48-n16.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=16 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 91
+DLB_TEST_QID_INFLIGHTS=48 ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 91 --experiment window --mode ordered --event0 hold --total 15 --csv limit-48/parts/b2-p091-limit-48-n15.events.csv --trials-csv limit-48/parts/b2-p091-limit-48-n15.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=48 out_queue_inflight_limit=512 total=15 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 92
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 92 --experiment window --mode ordered --event0 hold --total 96 --csv limit-unset/parts/b2-p092-limit-unset-n96.events.csv --trials-csv limit-unset/parts/b2-p092-limit-unset-n96.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=96 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 93
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 93 --experiment window --mode ordered --event0 hold --total 65 --csv limit-unset/parts/b2-p093-limit-unset-n65.events.csv --trials-csv limit-unset/parts/b2-p093-limit-unset-n65.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=65 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 94
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 94 --experiment window --mode ordered --event0 hold --total 64 --csv limit-unset/parts/b2-p094-limit-unset-n64.events.csv --trials-csv limit-unset/parts/b2-p094-limit-unset-n64.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=64 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 95
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 95 --experiment window --mode ordered --event0 hold --total 63 --csv limit-unset/parts/b2-p095-limit-unset-n63.events.csv --trials-csv limit-unset/parts/b2-p095-limit-unset-n63.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=63 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 96
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 96 --experiment window --mode ordered --event0 hold --total 49 --csv limit-unset/parts/b2-p096-limit-unset-n49.events.csv --trials-csv limit-unset/parts/b2-p096-limit-unset-n49.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=49 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 97
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 97 --experiment window --mode ordered --event0 hold --total 48 --csv limit-unset/parts/b2-p097-limit-unset-n48.events.csv --trials-csv limit-unset/parts/b2-p097-limit-unset-n48.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=48 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 98
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 98 --experiment window --mode ordered --event0 hold --total 47 --csv limit-unset/parts/b2-p098-limit-unset-n47.events.csv --trials-csv limit-unset/parts/b2-p098-limit-unset-n47.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=47 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 99
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 99 --experiment window --mode ordered --event0 hold --total 33 --csv limit-unset/parts/b2-p099-limit-unset-n33.events.csv --trials-csv limit-unset/parts/b2-p099-limit-unset-n33.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=33 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 100
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 100 --experiment window --mode ordered --event0 hold --total 32 --csv limit-unset/parts/b2-p100-limit-unset-n32.events.csv --trials-csv limit-unset/parts/b2-p100-limit-unset-n32.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=32 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 101
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 101 --experiment window --mode ordered --event0 hold --total 31 --csv limit-unset/parts/b2-p101-limit-unset-n31.events.csv --trials-csv limit-unset/parts/b2-p101-limit-unset-n31.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=31 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 102
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 102 --experiment window --mode ordered --event0 hold --total 17 --csv limit-unset/parts/b2-p102-limit-unset-n17.events.csv --trials-csv limit-unset/parts/b2-p102-limit-unset-n17.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=17 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 103
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 103 --experiment window --mode ordered --event0 hold --total 16 --csv limit-unset/parts/b2-p103-limit-unset-n16.events.csv --trials-csv limit-unset/parts/b2-p103-limit-unset-n16.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=16 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+Block 2 position 104
+DLB_TEST_QID_INFLIGHTS unset: ./reorder_bench --device 0 --cpu 22 --trials 15 --block 2 --position 104 --experiment window --mode ordered --event0 hold --total 15 --csv limit-unset/parts/b2-p104-limit-unset-n15.events.csv --trials-csv limit-unset/parts/b2-p104-limit-unset-n15.trials.csv
+experiment=window mode=ordered device=/dev/dlb0 domain=31 ports=4 workers=2 cq_depth=8 history_per_port=16 ldb_or_combined_credits=256 combined=0 sn_group=0 seq_numbers=64 group0_sns=64 group1_sns=64 in_queue=30 out_queue=31 in_queue_inflight_limit=64 out_queue_inflight_limit=512 total=15 event0=hold stall_us=200
+ordered: 15 complete trials; payloads validated; restored order validated
+
+CPU use after the run: cpu22=0% cpu78=0%
+Final state: group0=64 group1=64 free_slots_group0=16/16 free_slots_group1=16/16 free_domains=32/32
+Finished: 2026-11-20T12:25:44-05:00

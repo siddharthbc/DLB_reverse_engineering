@@ -1,0 +1,8 @@
+patching file libdlb/dlb2_ioctl.c
+make: Entering directory '/home/sbanaka/dlb-install-8.14.0.Zt43vb/reorder-limit.lJIX09/libdlb'
+copying dlb2_user.h, please make sure the driver was built.
+Compiling build/dlb.o
+Compiling build/dlb2_ioctl.o
+Linking libdlb.so
+Generating libdlb.a
+make: Leaving directory '/home/sbanaka/dlb-install-8.14.0.Zt43vb/reorder-limit.lJIX09/libdlb'
