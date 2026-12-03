@@ -1,0 +1,8 @@
+mode,event0,stall_us,credits,cq_depth,seq_numbers,offered,trials,producer_accepted,delivered_to_workers,forwards_accepted,received_by_consumer,pending_behind_event0,queue_inflight,queue_waiting,hold_port_inflight,forward_port_inflight,output_queue_inflight,output_queue_waiting,send_retries,forward_retries,progress_stopped_at_us,first_result_after_release_us,drained_after_release_us,trials_fully_drained,trials_in_submission_order,queue_inflight_at_end,queue_waiting_at_end
+ordered,hold,200,320,8,64,63,30,63,63,62,0,62,63,0,1,0,0,0,0,0,23.56 (23.48-23.63),0.80 (0.79-0.81),14.17 (14.14-14.19),30,30,0,0
+ordered,hold,200,320,8,64,64,30,64,64,63,0,63,64,0,1,0,0,0,0,0,23.97 (23.91-24.07),0.79 (0.78-0.80),14.38 (14.34-14.40),30,30,0,0
+ordered,hold,200,320,8,64,65,30,65,64,63,0,63,64,1,1,0,0,0,0,0,23.81 (23.66-23.96),0.83 (0.82-0.85),14.78 (14.76-14.82),30,30,0,0
+ordered,hold,200,320,8,64,127,30,127,64,63,0,63,64,63,1,0,0,0,0,0,31.61 (31.47-31.84),0.84 (0.83-0.85),34.40 (34.33-34.46),30,30,0,0
+ordered,hold,200,320,8,64,128,30,128,64,63,0,63,64,64,1,0,0,0,0,0,31.76 (31.70-31.97),0.86 (0.85-0.87),35.00 (34.69-35.21),30,30,0,0
+ordered,hold,200,320,8,64,129,30,129,64,63,0,63,64,65,1,0,0,0,0,0,31.87 (31.82-31.99),0.85 (0.84-0.85),34.90 (34.73-35.04),30,30,0,0
+ordered,hold,200,320,8,64,160,30,160,64,63,0,63,64,96,1,0,0,0,0,0,35.83 (35.79-35.94),0.83 (0.83-0.85),44.94 (44.88-45.07),30,30,0,0
