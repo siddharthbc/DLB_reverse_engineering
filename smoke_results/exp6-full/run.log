@@ -1,0 +1,1215 @@
+Started: 2026-12-05T16:22:40-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: meabdelg
+Device: /dev/dlb0, PCI 0000:78:00.0, Intel DLB 8.14.0
+CPU: 0   trials=15 credits_list='128 256 512 1024 2048' bound=4096 step=1
+b1ee905e10a9b513560da035c3c0f6366db33e2c6d543f845f05b86a31848d83  queue_capacity.c
+1f8ea6124d880f3a98d0d6aabe93301805df5cb8e605f6d9f0ddbdacb4629b1b  queue_capacity
+fb4ff31d9377e162297e5fdcde109a9aefb6550e8d9334ea06145dc811a51aaf  run_exp6.sh
+cce80538a64cffa6d0362521f39b1bb93d79663ece61b9952296032c49897b1e  /home/meabdelg/dlb-exp6-preflight.OENmDr/source.6YOFBB/dlb/libdlb/libdlb.so
+
+block=1 trial=0 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=0 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=1 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=2 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=3 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=4 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=5 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=6 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=7 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=8 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=9 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=10 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=11 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=12 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=13 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=1 trial=14 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=0 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=1 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=2 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=3 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=4 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=5 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=6 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=7 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=8 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=9 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=10 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=11 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=12 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=13 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 directed credits=2048 bound=2049
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 directed credits=1024 bound=1025
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 directed credits=512 bound=513
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 directed credits=256 bound=257
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 directed credits=128 bound=129
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=61 consumer=61 sn_group=-1 sn=0 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 ordered credits=2048 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 ordered credits=1024 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 ordered credits=512 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 ordered credits=256 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+block=2 trial=14 ordered credits=128 bound=4096
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+domain=30 queue=29 consumer=3 sn_group=0 sn=64 cpu=0
+after: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 contiguous_ldb=8192 dir_credits=4096 contiguous_dir=4096 sn_slots=16,16
+
+rows: 300
+Free domains after: 32/32
+Finished: 2026-12-05T16:23:44-05:00
