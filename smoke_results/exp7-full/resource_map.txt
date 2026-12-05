@@ -1,0 +1,37 @@
+--- total_resources ---
+  num_atomic_inflights: 2048
+  num_cos0_ldb_ports: 16
+  num_cos1_ldb_ports: 16
+  num_cos2_ldb_ports: 16
+  num_cos3_ldb_ports: 16
+  num_dir_credits: 4096
+  num_dir_ports: 64
+  num_hist_list_entries: 2048
+  num_ldb_credits: 8192
+  num_ldb_ports: 64
+  num_ldb_queues: 32
+  num_sched_domains: 32
+  num_sn0_slots: 16
+  num_sn1_slots: 16
+--- avail_resources ---
+  max_ctg_hl_entries: 2048
+  num_atomic_inflights: 2048
+  num_cos0_ldb_ports: 16
+  num_cos1_ldb_ports: 16
+  num_cos2_ldb_ports: 16
+  num_cos3_ldb_ports: 16
+  num_dir_credits: 4096
+  num_dir_ports: 64
+  num_hist_list_entries: 2048
+  num_ldb_credits: 8192
+  num_ldb_ports: 64
+  num_ldb_queues: 32
+  num_sched_domains: 32
+  num_sn0_slots: 16
+  num_sn1_slots: 16
+--- sequence_numbers (device-global, shared) ---
+  group0_sns_per_queue: 64
+  group1_sns_per_queue: 64
+--- classification ---
+  DOMAIN-PRIVATE: queues, ports, credits, history-list entries, SN slots (allocated at domain creation)
+  DEVICE-GLOBAL/SHARED: SN group SNs-per-queue setting, counter/xstats interface (readable cross-domain per exp 5a)

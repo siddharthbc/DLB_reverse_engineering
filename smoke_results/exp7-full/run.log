@@ -1,0 +1,448 @@
+Started: 2026-12-05T16:31:42-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: meabdelg
+Device: /dev/dlb0, PCI 0000:78:00.0, Intel DLB 8.14.0
+CPU: 0   trials=15
+SN groups at start: group0=64 group1=64
+3133efb37bcd4244343cda15112c8d96237a4641dc09f9c094b191d75e4125af  resource_exhaust.c
+f2cf8756d0593af28c40f51699d8feb08a396c5bbc94f567b0acdd0de63ee709  resource_exhaust
+da8971ff1ad2f44c3ad6b6a38977d88bc6213f8926138d30282d269d759606c3  run_exp7.sh
+cce80538a64cffa6d0362521f39b1bb93d79663ece61b9952296032c49897b1e  /home/meabdelg/dlb-exp6-preflight.OENmDr/source.6YOFBB/dlb/libdlb/libdlb.so
+
+=== Phase 1: enumerate ===
+before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+enumerate,domain,0,remaining_domains=31,remaining_ldb_queues=31,remaining_ldb_ports=63,remaining_dir_ports=64,remaining_ldb_credits=8176,remaining_dir_credits=4080
+enumerate,domain,1,remaining_domains=30,remaining_ldb_queues=30,remaining_ldb_ports=62,remaining_dir_ports=64,remaining_ldb_credits=8160,remaining_dir_credits=4064
+enumerate,domain,2,remaining_domains=29,remaining_ldb_queues=29,remaining_ldb_ports=61,remaining_dir_ports=64,remaining_ldb_credits=8144,remaining_dir_credits=4048
+enumerate,domain,3,remaining_domains=28,remaining_ldb_queues=28,remaining_ldb_ports=60,remaining_dir_ports=64,remaining_ldb_credits=8128,remaining_dir_credits=4032
+enumerate,domain,4,remaining_domains=27,remaining_ldb_queues=27,remaining_ldb_ports=59,remaining_dir_ports=64,remaining_ldb_credits=8112,remaining_dir_credits=4016
+enumerate,domain,5,remaining_domains=26,remaining_ldb_queues=26,remaining_ldb_ports=58,remaining_dir_ports=64,remaining_ldb_credits=8096,remaining_dir_credits=4000
+enumerate,domain,6,remaining_domains=25,remaining_ldb_queues=25,remaining_ldb_ports=57,remaining_dir_ports=64,remaining_ldb_credits=8080,remaining_dir_credits=3984
+enumerate,domain,7,remaining_domains=24,remaining_ldb_queues=24,remaining_ldb_ports=56,remaining_dir_ports=64,remaining_ldb_credits=8064,remaining_dir_credits=3968
+enumerate,domain,8,remaining_domains=23,remaining_ldb_queues=23,remaining_ldb_ports=55,remaining_dir_ports=64,remaining_ldb_credits=8048,remaining_dir_credits=3952
+enumerate,domain,9,remaining_domains=22,remaining_ldb_queues=22,remaining_ldb_ports=54,remaining_dir_ports=64,remaining_ldb_credits=8032,remaining_dir_credits=3936
+enumerate,domain,10,remaining_domains=21,remaining_ldb_queues=21,remaining_ldb_ports=53,remaining_dir_ports=64,remaining_ldb_credits=8016,remaining_dir_credits=3920
+enumerate,domain,11,remaining_domains=20,remaining_ldb_queues=20,remaining_ldb_ports=52,remaining_dir_ports=64,remaining_ldb_credits=8000,remaining_dir_credits=3904
+enumerate,domain,12,remaining_domains=19,remaining_ldb_queues=19,remaining_ldb_ports=51,remaining_dir_ports=64,remaining_ldb_credits=7984,remaining_dir_credits=3888
+enumerate,domain,13,remaining_domains=18,remaining_ldb_queues=18,remaining_ldb_ports=50,remaining_dir_ports=64,remaining_ldb_credits=7968,remaining_dir_credits=3872
+enumerate,domain,14,remaining_domains=17,remaining_ldb_queues=17,remaining_ldb_ports=49,remaining_dir_ports=64,remaining_ldb_credits=7952,remaining_dir_credits=3856
+enumerate,domain,15,remaining_domains=16,remaining_ldb_queues=16,remaining_ldb_ports=48,remaining_dir_ports=64,remaining_ldb_credits=7936,remaining_dir_credits=3840
+enumerate,domain,16,remaining_domains=15,remaining_ldb_queues=15,remaining_ldb_ports=47,remaining_dir_ports=64,remaining_ldb_credits=7920,remaining_dir_credits=3824
+enumerate,domain,17,remaining_domains=14,remaining_ldb_queues=14,remaining_ldb_ports=46,remaining_dir_ports=64,remaining_ldb_credits=7904,remaining_dir_credits=3808
+enumerate,domain,18,remaining_domains=13,remaining_ldb_queues=13,remaining_ldb_ports=45,remaining_dir_ports=64,remaining_ldb_credits=7888,remaining_dir_credits=3792
+enumerate,domain,19,remaining_domains=12,remaining_ldb_queues=12,remaining_ldb_ports=44,remaining_dir_ports=64,remaining_ldb_credits=7872,remaining_dir_credits=3776
+enumerate,domain,20,remaining_domains=11,remaining_ldb_queues=11,remaining_ldb_ports=43,remaining_dir_ports=64,remaining_ldb_credits=7856,remaining_dir_credits=3760
+enumerate,domain,21,remaining_domains=10,remaining_ldb_queues=10,remaining_ldb_ports=42,remaining_dir_ports=64,remaining_ldb_credits=7840,remaining_dir_credits=3744
+enumerate,domain,22,remaining_domains=9,remaining_ldb_queues=9,remaining_ldb_ports=41,remaining_dir_ports=64,remaining_ldb_credits=7824,remaining_dir_credits=3728
+enumerate,domain,23,remaining_domains=8,remaining_ldb_queues=8,remaining_ldb_ports=40,remaining_dir_ports=64,remaining_ldb_credits=7808,remaining_dir_credits=3712
+enumerate,domain,24,remaining_domains=7,remaining_ldb_queues=7,remaining_ldb_ports=39,remaining_dir_ports=64,remaining_ldb_credits=7792,remaining_dir_credits=3696
+enumerate,domain,25,remaining_domains=6,remaining_ldb_queues=6,remaining_ldb_ports=38,remaining_dir_ports=64,remaining_ldb_credits=7776,remaining_dir_credits=3680
+enumerate,domain,26,remaining_domains=5,remaining_ldb_queues=5,remaining_ldb_ports=37,remaining_dir_ports=64,remaining_ldb_credits=7760,remaining_dir_credits=3664
+enumerate,domain,27,remaining_domains=4,remaining_ldb_queues=4,remaining_ldb_ports=36,remaining_dir_ports=64,remaining_ldb_credits=7744,remaining_dir_credits=3648
+enumerate,domain,28,remaining_domains=3,remaining_ldb_queues=3,remaining_ldb_ports=35,remaining_dir_ports=64,remaining_ldb_credits=7728,remaining_dir_credits=3632
+enumerate,domain,29,remaining_domains=2,remaining_ldb_queues=2,remaining_ldb_ports=34,remaining_dir_ports=64,remaining_ldb_credits=7712,remaining_dir_credits=3616
+enumerate,domain,30,remaining_domains=1,remaining_ldb_queues=1,remaining_ldb_ports=33,remaining_dir_ports=64,remaining_ldb_credits=7696,remaining_dir_credits=3600
+enumerate,domain,31,remaining_domains=0,remaining_ldb_queues=0,remaining_ldb_ports=32,remaining_dir_ports=64,remaining_ldb_credits=7680,remaining_dir_credits=3584
+[dlb2_ioctl_create_sched_domain()] Error: DLB2_ST_DOMAIN_UNAVAILABLE
+enumerate,domain,create_failed_at,32
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_LDB_QUEUES_UNAVAILABLE
+enumerate,ldb_queues_in_domain0,1
+[dlb2_ioctl_create_ldb_port()] Error: DLB2_ST_LDB_PORTS_UNAVAILABLE
+enumerate,ldb_ports_in_domain0,1
+[dlb2_ioctl_create_dir_port()] Error: DLB2_ST_DIR_PORTS_UNAVAILABLE
+enumerate,dir_ports_in_domain0,0
+after_enumerate: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+=== Phase 2: sysfs resource map ===
+--- total_resources ---
+  num_atomic_inflights: 2048
+  num_cos0_ldb_ports: 16
+  num_cos1_ldb_ports: 16
+  num_cos2_ldb_ports: 16
+  num_cos3_ldb_ports: 16
+  num_dir_credits: 4096
+  num_dir_ports: 64
+  num_hist_list_entries: 2048
+  num_ldb_credits: 8192
+  num_ldb_ports: 64
+  num_ldb_queues: 32
+  num_sched_domains: 32
+  num_sn0_slots: 16
+  num_sn1_slots: 16
+--- avail_resources ---
+  max_ctg_hl_entries: 2048
+  num_atomic_inflights: 2048
+  num_cos0_ldb_ports: 16
+  num_cos1_ldb_ports: 16
+  num_cos2_ldb_ports: 16
+  num_cos3_ldb_ports: 16
+  num_dir_credits: 4096
+  num_dir_ports: 64
+  num_hist_list_entries: 2048
+  num_ldb_credits: 8192
+  num_ldb_ports: 64
+  num_ldb_queues: 32
+  num_sched_domains: 32
+  num_sn0_slots: 16
+  num_sn1_slots: 16
+--- sequence_numbers (device-global, shared) ---
+  group0_sns_per_queue: 64
+  group1_sns_per_queue: 64
+--- classification ---
+  DOMAIN-PRIVATE: queues, ports, credits, history-list entries, SN slots (allocated at domain creation)
+  DEVICE-GLOBAL/SHARED: SN group SNs-per-queue setting, counter/xstats interface (readable cross-domain per exp 5a)
+=== Phase 3: exhaust SN group 0 ===
+-- trial 0: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=1,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=0,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 1: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=0,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=1,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 2: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=1,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=0,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 3: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=0,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=1,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 4: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=1,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=0,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 5: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=0,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=1,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 6: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=1,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=0,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 7: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=0,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=1,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 8: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=1,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=0,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 9: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=0,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=1,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 10: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=1,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=0,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 11: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=0,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=1,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 12: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=1,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=0,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 13: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=0,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=1,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 14: exhaust group 0 --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust: domain=1,sn0_grabbed=8,sn0_remaining=8
+A_exhaust: domain=0,sn0_grabbed=16,sn0_remaining=0
+A_after_exhaust: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=16
+A_domains_held=2,total_sn0_grabbed=16
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=16
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+=== Phase 3b: exhaust both SN groups ===
+-- trial 0: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=0,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=1,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 1: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=1,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=0,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 2: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=0,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=1,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 3: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=1,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=0,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 4: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=0,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=1,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 5: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=1,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=0,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 6: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=0,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=1,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 7: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=1,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=0,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 8: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=0,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=1,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 9: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=1,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=0,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 10: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=0,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=1,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 11: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=1,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=0,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 12: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=0,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=1,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 13: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=1,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=0,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+-- trial 14: exhaust both groups --
+A_before: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+A_exhaust_both: domain=0,sn0_rem=8,sn1_rem=8
+A_exhaust_both: domain=1,sn0_rem=0,sn1_rem=0
+A_after_exhaust_both: domains=30 ldb_queues=30 ldb_ports=62 dir_ports=64 ldb_credits=8160 ctg_ldb=8160 dir_credits=4064 ctg_dir=4064 sn0_slots=0 sn1_slots=0
+B_resources: domains=30 ldb_queues=30 sn0_slots=0 sn1_slots=0
+[dlb2_ioctl_create_ldb_queue()] Error: DLB2_ST_SEQUENCE_NUMBERS_UNAVAILABLE
+B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+B_exit_status=1
+A_after_cleanup: domains=32 ldb_queues=32 ldb_ports=64 dir_ports=64 ldb_credits=8192 ctg_ldb=8192 dir_credits=4096 ctg_dir=4096 sn0_slots=16 sn1_slots=16
+  B_result: denied_ordered_queue,sn_requested=64,errno=22,Invalid argument
+
+=== Final verification ===
+SN groups: group0=64 group1=64
+Free domains: 32/32
+Free SN0 slots: 16/16
+Free SN1 slots: 16/16
+rows: 30
+Finished: 2026-12-05T16:31:47-05:00
