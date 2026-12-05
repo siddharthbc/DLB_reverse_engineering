@@ -1,0 +1,156 @@
+Started: 2026-12-05T17:09:34-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: meabdelg
+Device A: /dev/dlb0, PCI 0000:78:00.0, NUMA 0
+Cross-PF available: false
+CPU A: 0   CPU B: 1   trials=15
+SR-IOV VFs: 0/16
+a8c2851ec0ec4ac4a23d12751267ed077304f19f7339aa863b5a486dbd27df08  vf_isolation.c
+f506e89d999c4e28de5f08b10f64d5dbd40b6eb26877021680e79cdae4856497  vf_isolation
+0222dee881b7d0c5eaa8ac463d01b50dfe0cdd0952d6e6c1cf4bc765da060865  run_exp8.sh
+cce80538a64cffa6d0362521f39b1bb93d79663ece61b9952296032c49897b1e  /home/meabdelg/dlb-exp6-preflight.OENmDr/source.6YOFBB/dlb/libdlb/libdlb.so
+
+=== Phase A: same-PF cross-domain (victim=dlb0, observer=dlb0) ===
+trial=0 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-0.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=1 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-1.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=2 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-2.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=3 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-3.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=4 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-4.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=5 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-5.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=6 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-6.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=7 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-7.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=8 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-8.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=9 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-9.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=10 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-10.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=11 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-11.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=12 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-12.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=13 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-13.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+trial=14 phase=same_pf victim=dlb0 observer=dlb0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp8.wSbppq/info-same_pf-14.tmp
+victim: device=0 domain=1 queue=1 parked=48 — waiting for stop file
+observer: victim queue=1 parked=48, observer device=0
+observer: 32/32 queue IDs readable on device 0
+observer: victim queue 1 visible=YES (expected: yes for same-PF)
+result: observer_dev=0 victim_dev=0 same_device=1 readable_queues=32 victim_queue=1 victim_visible=1 victim_parked=48
+victim: drained 48/48
+  readable=32 victim_visible=1
+=== Phase B: SKIPPED — /dev/dlb1 not accessible (no ACL for meabdelg) ===
+To run cross-PF: ask machine owner to add meabdelg to /dev/dlb1 ACL
+
+=== Final verification ===
+dlb0 free domains: 32/32
+rows: 15
+Finished: 2026-12-05T17:09:40-05:00
