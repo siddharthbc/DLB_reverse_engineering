@@ -1,0 +1,217 @@
+Started: 2026-12-05T18:25:54-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: meabdelg
+Device: /dev/dlb0, PCI 0000:78:00.0, NUMA 0
+CPU A: 0   CPU B: 1   trials=15
+b6e3f32a30d3638e745dd65c4054454244cf6250a9289b5f3cf3b2075e45b992  atomic_probe.c
+363a95de5067ccf15c498f166214aa6993358bea1e963560311236a4883fabd7  atomic_probe
+d5c9dcbc1060399f1e174204c068bfcea795488fd16f50d26666de725fa8cf1f  run_exp9.sh
+cce80538a64cffa6d0362521f39b1bb93d79663ece61b9952296032c49897b1e  /home/meabdelg/dlb-exp6-preflight.OENmDr/source.6YOFBB/dlb/libdlb/libdlb.so
+
+=== Phase A: flow-pinning characterization ===
+flowtest: 48/48 events routed consistently (same port across cycles)
+  flow  0 → consumer 3 (port 5)
+  flow  1 → consumer 2 (port 9)
+  flow  2 → consumer 0 (port 11)
+  flow  3 → consumer 1 (port 13)
+  flow  4 → consumer 3 (port 5)
+  flow  5 → consumer 2 (port 9)
+  flow  6 → consumer 0 (port 11)
+  flow  7 → consumer 1 (port 13)
+  flow  8 → consumer 3 (port 5)
+  flow  9 → consumer 2 (port 9)
+  flow 10 → consumer 0 (port 11)
+  flow 11 → consumer 1 (port 13)
+  flow 12 → consumer 3 (port 5)
+  flow 13 → consumer 2 (port 9)
+  flow 14 → consumer 0 (port 11)
+  flow 15 → consumer 1 (port 13)
+result: flows=16 consumers=4 total=48 consistent=48
+result: flows=16 consumers=4 total=48 consistent=48
+=== Phase B: cross-domain counter sweep (atomic queue, 15 trials) ===
+trial=0
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial0.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=1
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial1.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=2
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial2.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=3
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial3.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=4
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial4.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=5
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial5.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=6
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial6.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=7
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial7.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=8
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial8.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=9
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial9.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=10
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial10.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=11
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial11.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=12
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial12.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=13
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial13.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+trial=14
+observer: waiting for victim info at /home/meabdelg/dlb_work/exp9.JxRZes/info-trial14.tmp
+victim: device=0 domain=1 queue=1 parked=48 flows=16
+  own counters: inflight=0 atm_active=48 atq_enq=0 ldb_enq=0 atm_tot_enq=0
+  waiting for stop file
+observer: victim queue=1 parked=48 flows=16, observer device=0
+observer: 32/32 queue IDs readable
+observer: victim queue 1 — 4 selectors with non-zero values (1 atomic-specific)
+  obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+result: device=0 readable_queues=32 victim_queue=1 victim_visible=4 victim_parked=48 victim_flows=16 atm_new=1 obs_inflight=-1 obs_atm_active=48 obs_atq_enq=-1 obs_ldb_enq=-1 obs_atm_tot=-1
+victim: drained 48/48
+  readable=32 victim_visible=4 atm_new=1
+
+=== Final verification ===
+dlb0 free domains: 32/32
+rows: 15
+Finished: 2026-12-05T18:26:00-05:00
