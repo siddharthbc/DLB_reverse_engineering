@@ -10,7 +10,7 @@ in experiment 5a?
 
 - **Host:** Artemisia, Intel DLB 2.0.  Two PFs available: `dlb0`
   (`0000:78:00.0`, NUMA 0) and `dlb1` (`0000:f5:00.0`, NUMA 1).  SR-IOV
-  supports 16 VFs per PF but VFs are not enabled (requires sudo).
+  supports 16 VFs per PF; 2 VFs were enabled on `dlb0` for this run.
 - **Tools:** `vf_isolation.c`, `run_exp8.sh`.
 - **Protocol:** A victim process creates a domain on device A, parks 48 events
   in an ordered queue with the consumer paused (known ground truth).  An
@@ -46,42 +46,60 @@ queue 1: own=0, limit=64,  inflight=0, waiting=48  ← victim's 48 parked events
 queue 2–31: limit=0, inflight=0, waiting=0  (unused)
 ```
 
-### Phase B — Cross-PF Isolation (skipped)
+### Phase B — Cross-PF Isolation (15 trials)
 
-`/dev/dlb1` ACL does not include the test account (`meabdelg`).  VFs are not
-enabled (0/16; requires sudo to write `sriov_numvfs`).  The tool and script are
-ready to run this phase once either access is provisioned.
+| Metric                              | Value           |
+|-------------------------------------|-----------------|
+| Queue IDs readable by observer      | **32/32** (all) |
+| Victim queue visible                | **NO** (0/15)   |
+| Victim counters on observer device  | all zero        |
+| Observer's own queue visible        | YES (queue 31)  |
 
-**To enable cross-PF testing:**
-```bash
-# Machine owner runs (one-time):
-setfacl -m u:meabdelg:rw /dev/dlb1
+The observer on `dlb1` reads 32 queue IDs — but they are `dlb1`'s own
+queues, not `dlb0`'s.  The victim's 48 parked events on `dlb0` queue 2 are
+completely invisible.  Every counter on every queue ID reads zero (except
+the observer's own queue 31, which shows `inflight_limit=512`).
+
+**Example sweep (trial 0, observer on dlb1, victim on dlb0 queue 2):**
+
+```
+queue 0:  limit=0,   inflight=0, waiting=0   (dlb1's queue, unused)
+queue 1:  limit=0,   inflight=0, waiting=0
+queue 2:  limit=0,   inflight=0, waiting=0   ← victim's queue ID, but on dlb1: empty
+  ...
+queue 31: limit=512, inflight=0, waiting=0   (observer's own queue on dlb1)
 ```
 
-**To enable VF testing:**
-```bash
-# Machine owner runs (one-time, privileged):
-echo 2 > /sys/class/dlb2/dlb0/device/sriov_numvfs
-# Then bind and set ACLs on the VF device nodes
-```
+The API call succeeds (`errno=0`) on the observer's own device but returns
+only that device's counters.  There is no mechanism to address `dlb0`'s
+queue namespace from a handle to `dlb1`.
 
 ## Findings
 
 1. **The scheduling domain is not a security boundary.**  An observer in a
    separate domain reads all 32 queue counters on the same PF, including the
-   victim's exact occupancy.  This independently confirms the experiment 5a
-   confidentiality channel.
-2. **Device-level isolation is the architectural fix.**  Separate PFs or VFs
-   present different device nodes with independent counter namespaces.  The
-   observer on device B cannot call `dlb_get_xstats` with device A's queue IDs
-   because it holds a handle to a different device.
-3. **VF testing is ready but blocked on privilege.**  The DLB 2.0 supports 16
-   VFs per PF.  Enabling and testing them requires the machine owner's sudo
-   access, as documented in `REMAINING_EXPERIMENTS.md`.
+   victim's exact occupancy (48/48 parked events, 15/15 trials).  This
+   independently confirms the experiment 5a confidentiality channel.
+2. **Device-level isolation completely blocks the counter channel.**  An
+   observer on `dlb1` sees only `dlb1`'s own counter namespace.  The
+   victim's 48 parked events on `dlb0` are invisible — `victim_visible=0`
+   in all 15 cross-PF trials.  The `dlb_get_xstats` call succeeds but
+   returns the observer's own device's counters, not the victim's.
+3. **Separate PFs provide the architectural fix.**  Each physical function
+   exposes an independent set of 32 queue IDs and 64 port IDs.  There is no
+   addressing mechanism to reach across devices — the queue ID namespace is
+   per-device, not global.  SR-IOV VFs, which partition a single PF into
+   independent virtual devices, provide the same isolation model.
 
 ## Data
 
-- `smoke_results/exp8-full/exp8_summary.csv` — per-trial summary (15 rows).
+- `smoke_results/exp8-full/exp8_summary.csv` — per-trial summary (15 rows,
+  Phase A only).
 - `smoke_results/exp8-full/sweep-same_pf-trial0.csv` — full counter sweep
-  for one trial (32 queues + 64 ports).
-- `smoke_results/exp8-full/run.log` — full run log.
+  for one Phase A trial (32 queues + 64 ports).
+- `smoke_results/exp8-full/run.log` — Phase A run log.
+- `smoke_results/exp8-phase-b/exp8_summary.csv` — per-trial summary (30 rows,
+  Phase A + Phase B).
+- `smoke_results/exp8-phase-b/sweep-cross_pf-trial0.csv` — full counter sweep
+  for one Phase B trial (observer on `dlb1`, victim on `dlb0`).
+- `smoke_results/exp8-phase-b/run.log` — Phase A + Phase B run log.
