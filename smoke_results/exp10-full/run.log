@@ -1,0 +1,37 @@
+Started: 2026-12-07T12:22:08-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: meabdelg
+Device: /dev/dlb0, PCI 0000:78:00.0, NUMA 0
+Victim CPU: 18   Observer CPU: 22
+trials_per_block=15  duration_ms=2000  observer_ms=3500  blind_qid=20
+Total jobs: 360
+5168ff7d24b6f33753a48dc6aae70b5ed3907b74e9beb5a36097c853779bc303  realistic_victim.c
+2d2c586d25e048ee63d777ebfe9a5b665814f1b71d8a84d2079efff43e95f97c  realistic_victim
+f0710a7590ca49104ce016081805a8d47b8431889486aa8617471916486c350d  share_probe.c
+e95fc58c5a2b742ea9eb625cae5782c261921984ee44be99d4a74036f9cdbce8  share_probe
+b4d3d12740620c390fb6ae9fb31950e6d8b0129bd3441ba27950a1ed9478fc09  run_exp10.sh
+cce80538a64cffa6d0362521f39b1bb93d79663ece61b9952296032c49897b1e  /home/meabdelg/dlb-exp6-preflight.OENmDr/source.6YOFBB/dlb/libdlb/libdlb.so
+SN before: group0=64 group1=64
+
+[30/360] ok=30 fail=0 (latest: leaky-p3-t12)
+[60/360] ok=60 fail=0 (latest: leaky-p0-t6)
+[90/360] ok=90 fail=0 (latest: leaky-p3-t13)
+[120/360] ok=120 fail=0 (latest: blind-p2-t6)
+[150/360] ok=150 fail=0 (latest: padded-p3-t4)
+[180/360] ok=180 fail=0 (latest: blind-p3-t14)
+[210/360] ok=210 fail=0 (latest: padded-p0-t25)
+[240/360] ok=240 fail=0 (latest: padded-p3-t30)
+[270/360] ok=270 fail=0 (latest: leaky-p2-t26)
+[300/360] ok=300 fail=0 (latest: blind-p3-t20)
+[330/360] ok=330 fail=0 (latest: padded-p0-t16)
+[360/360] ok=360 fail=0 (latest: blind-p2-t28)
+
+=== Summary ===
+ran=360 ok=360 fail=0
+  leaky: 120 traces
+  blind: 120 traces
+  padded: 120 traces
+SN after: group0=64 group1=64
+Free domains after: 32/32
+Finished: 2026-12-07T12:44:00-05:00

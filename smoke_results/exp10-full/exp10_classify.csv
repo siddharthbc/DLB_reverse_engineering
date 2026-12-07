@@ -1,0 +1,4 @@
+condition,n,accuracy_pct,baseline_5a_pct,chance_pct,delta_pp
+leaky,120,100.0,100.0,25.0,0.0
+blind,120,25.0,25.0,25.0,0.0
+padded,120,19.2,26.2,25.0,-7.0
