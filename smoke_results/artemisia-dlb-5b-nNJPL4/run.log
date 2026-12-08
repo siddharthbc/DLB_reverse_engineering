@@ -1,0 +1,49 @@
+Started: 2026-11-21T14:43:33-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Account: sbanaka
+Device: /dev/dlb0, PCI 0000:78:00.0 (NUMA node 0), Intel DLB 8.14.0
+Victim CPU: 18   Attacker CPU: 22   events=200000 reps=5
+c06fa029691730e492049498951ed0bf56eb6a93cd435c3a399da16be1aeffe0  share_probe.c
+5fb36fd1d6a4aa837a1ff9cbc5e6c7da7b6cc9992cb9548771c79d791190e692  share_probe
+902e27664f2776ed9ab7191dc68d7f9bffe0d2c35d8c556417c0e4372350ec70  run_share_5b.sh
+a33c3e640189f21f8b6488df9b3821ffb184a68d42580572d4228c0e2c080357  /home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/libdlb/libdlb.so
+
+== rep 1 ==
+role=latency device=/dev/dlb0 domain=30 in_queue=28 out_queue=29 tx=8 sink=15 worker0=6 worker1=13 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1644 p50=1613 p90=1703 p99=2211 max=36457
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1473 p50=1460 p90=1529 p99=1718 max=42327
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1534 p50=1526 p90=1562 p99=1674 max=19871
+== rep 2 ==
+role=latency device=/dev/dlb0 domain=30 in_queue=28 out_queue=29 tx=8 sink=15 worker0=6 worker1=13 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1586 p50=1584 p90=1625 p99=1724 max=36483
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1476 p50=1464 p90=1533 p99=1717 max=36369
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1538 p50=1528 p90=1568 p99=1689 max=63085
+== rep 3 ==
+role=latency device=/dev/dlb0 domain=30 in_queue=28 out_queue=29 tx=8 sink=15 worker0=6 worker1=13 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1602 p50=1602 p90=1636 p99=1740 max=33601
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1470 p50=1458 p90=1524 p99=1698 max=36363
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1532 p50=1525 p90=1559 p99=1672 max=34905
+== rep 4 ==
+role=latency device=/dev/dlb0 domain=30 in_queue=28 out_queue=29 tx=8 sink=15 worker0=6 worker1=13 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1586 p50=1583 p90=1624 p99=1724 max=49594
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1468 p50=1456 p90=1524 p99=1696 max=13938
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1532 p50=1524 p90=1558 p99=1671 max=20968
+== rep 5 ==
+role=latency device=/dev/dlb0 domain=30 in_queue=28 out_queue=29 tx=8 sink=15 worker0=6 worker1=13 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1605 p50=1605 p90=1639 p99=1743 max=33868
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1470 p50=1457 p90=1524 p99=1701 max=16412
+role=latency device=/dev/dlb0 domain=31 in_queue=30 out_queue=31 tx=4 sink=11 worker0=2 worker1=9 sn_group=0 seq_numbers=64 credits=256 combined=0
+latency over 200000 events (ns): mean=1532 p50=1524 p90=1559 p99=1672 max=15476
+Sequence numbers after: group0=64 group1=64
+Free domains after: 32/32
+Finished: 2026-11-21T14:43:44-05:00
