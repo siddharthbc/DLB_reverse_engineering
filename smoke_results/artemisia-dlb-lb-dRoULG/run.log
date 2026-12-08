@@ -1,0 +1,81 @@
+Started: 2026-11-21T17:30:39-05:00
+Host: artemisia.ece.ncsu.edu
+Kernel: 6.17.8-1.el9.elrepo.x86_64
+Device: /dev/dlb0, PCI 0000:78:00.0, Intel DLB 8.14.0
+CPUs (producer first, then workers): 0,1,2,3,4,6,7,8,9
+workers=8 events=200000 work_ns=4000 trials=5 rates(keps)=400 800 1200 1600 1800
+a40198a9e9afe28ceaa9a11d19fd3360094b9c1614c540477a0eaa664e4b98cb  lb_bench.c
+cc783d0a44dc955192c4e60eb77042a478a17adfa2a3627bad48fc0f0b061e71  lb_bench
+34bc58a47b91b0de23d0e14de5e3f06f12b5e29558a6dd0e40e690506fdbdb4f  run_lb.sh
+a33c3e640189f21f8b6488df9b3821ffb184a68d42580572d4228c0e2c080357  /home/sbanaka/dlb-install-8.14.0.Zt43vb/source.vl8d7J/dlb/libdlb/libdlb.so
+
+block 1 dlb rate=0 slow=1
+dlb: workers=8 rate_keps=0 work_ns=4000 slow_mult=1 trials=5 ok
+block 1 mutex rate=0 slow=1
+mutex: workers=8 rate_keps=0 work_ns=4000 slow_mult=1 trials=5 ok
+block 1 rr rate=0 slow=1
+rr: workers=8 rate_keps=0 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 dlb rate=400 slow=1
+dlb: workers=8 rate_keps=400 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 mutex rate=400 slow=1
+mutex: workers=8 rate_keps=400 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 rr rate=400 slow=1
+rr: workers=8 rate_keps=400 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 dlb rate=800 slow=1
+dlb: workers=8 rate_keps=800 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 mutex rate=800 slow=1
+mutex: workers=8 rate_keps=800 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 rr rate=800 slow=1
+rr: workers=8 rate_keps=800 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 dlb rate=1200 slow=1
+dlb: workers=8 rate_keps=1200 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 mutex rate=1200 slow=1
+mutex: workers=8 rate_keps=1200 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 rr rate=1200 slow=1
+rr: workers=8 rate_keps=1200 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 dlb rate=1600 slow=1
+dlb: workers=8 rate_keps=1600 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 mutex rate=1600 slow=1
+mutex: workers=8 rate_keps=1600 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 rr rate=1600 slow=1
+rr: workers=8 rate_keps=1600 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 dlb rate=1800 slow=1
+dlb: workers=8 rate_keps=1800 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 mutex rate=1800 slow=1
+mutex: workers=8 rate_keps=1800 work_ns=4000 slow_mult=1 trials=5 ok
+block 2 rr rate=1800 slow=1
+rr: workers=8 rate_keps=1800 work_ns=4000 slow_mult=1 trials=5 ok
+block 3 dlb rate=400 slow=4
+dlb: workers=8 rate_keps=400 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 mutex rate=400 slow=4
+mutex: workers=8 rate_keps=400 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 rr rate=400 slow=4
+rr: workers=8 rate_keps=400 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 dlb rate=800 slow=4
+dlb: workers=8 rate_keps=800 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 mutex rate=800 slow=4
+mutex: workers=8 rate_keps=800 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 rr rate=800 slow=4
+rr: workers=8 rate_keps=800 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 dlb rate=1200 slow=4
+dlb: workers=8 rate_keps=1200 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 mutex rate=1200 slow=4
+mutex: workers=8 rate_keps=1200 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 rr rate=1200 slow=4
+rr: workers=8 rate_keps=1200 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 dlb rate=1600 slow=4
+dlb: workers=8 rate_keps=1600 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 mutex rate=1600 slow=4
+mutex: workers=8 rate_keps=1600 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 rr rate=1600 slow=4
+rr: workers=8 rate_keps=1600 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 dlb rate=1800 slow=4
+dlb: workers=8 rate_keps=1800 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 mutex rate=1800 slow=4
+mutex: workers=8 rate_keps=1800 work_ns=4000 slow_mult=4 trials=5 ok
+block 3 rr rate=1800 slow=4
+rr: workers=8 rate_keps=1800 work_ns=4000 slow_mult=4 trials=5 ok
+
+rows: 165
+Free domains after: 32/32
+Finished: 2026-11-21T17:31:25-05:00
