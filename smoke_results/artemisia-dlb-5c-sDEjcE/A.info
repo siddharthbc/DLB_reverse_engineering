@@ -1,0 +1,12 @@
+pid=407659
+device=0
+domain_id=30
+in_queue=28
+out_queue=29
+tx_port=8
+sink_port=15
+worker0_port=6
+worker1_port=13
+parked=40
+inflight=40
+limit=64
