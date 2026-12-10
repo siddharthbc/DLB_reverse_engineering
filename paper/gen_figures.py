@@ -76,7 +76,7 @@ def fig_datapath():
     box(2.7, 1.3, 1.9, 0.85, 'Credits\n(private)', color='#e8f5e8', fs=9)
 
     # Counter interface (red dashed) under the engine
-    r = FancyBboxPatch((4.4, 0.2), 3.8, 0.95, boxstyle='round,pad=0.08',
+    r = FancyBboxPatch((4.0, 0.2), 4.6, 0.95, boxstyle='round,pad=0.08',
                        facecolor='#fff0f0', edgecolor='#cc3333', linewidth=1.6,
                        linestyle='dashed')
     ax.add_patch(r)
@@ -97,7 +97,7 @@ def fig_datapath():
     # Consumer -> reorder / direct
     arrow(10.1, 3.9, 10.7, 4.9)
     arrow(10.1, 3.4, 10.7, 3.5)
-    ax.text(10.15, 4.55, 'ordered', fontsize=9, ha='left', color='#555')
+    ax.text(9.85, 4.3, 'ordered', fontsize=9, ha='right', color='#555')
     ax.text(10.15, 2.75, 'unord./dir.', fontsize=9, ha='left', color='#555')
     # Reorder / direct -> downstream
     arrow(12.7, 5.0, 13.3, 3.9)
