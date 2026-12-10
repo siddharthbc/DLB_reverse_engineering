@@ -1,0 +1,66 @@
+UNRESOLVED ISSUES — Requiring Author Verification
+====================================================
+Report: Scheduling-Domain Isolation in Intel's DLB
+Date: 2026-12-09 (final revision)
+
+Items that cannot be resolved from raw data or documentation alone.
+Each is disclosed as a limitation in the paper.
+
+1. CROSS-VF ISOLATION
+   VF-to-VF isolation is "architecturally expected" but not empirically
+   verified. If VF hardware becomes available, measurement would
+   strengthen the PF-separation mitigation. (Section XI)
+
+2. CPU FREQUENCY ATTRIBUTION (Experiment 5b)
+   The timing section describes CPU frequency scaling as a "plausible
+   explanation" and notes that CPU frequency was not measured directly.
+   A frequency-pinned rerun (e.g., via turbostat) would confirm or
+   rule out this attribution. (Section VII-A)
+
+3. PADDING OVERHEAD
+   Constant-occupancy padding is recommended but its throughput cost
+   and interaction with the scheduled-event limit were not measured.
+   (Section XI)
+
+4. PHYSICAL REORDER BUFFER CAPACITY
+   The driver rejects limits above the SN count, so the physical
+   reorder buffer size cannot be measured without driver modification
+   or hardware documentation. (Section XI)
+
+5. PRODUCTION WORKLOAD SIGNATURES
+   Whether real DLB-backed applications (DPDK, Envoy) produce
+   distinctive enough occupancy signatures for classification is
+   untested. (Section XI)
+
+6. AUTHOR NAME DISCREPANCY
+   Git log shows commits by "Siddharth Banakar" but the paper lists
+   "Sai Banaka." Please verify the correct name for publication.
+   Experiment attribution has been corrected based on git history:
+   Sai/Siddharth → Exps 1–4, 5a; Marwan → Exps 5b, 5c, 6–10.
+
+RESOLVED IN THIS REVISION
+==========================
+- Bibliography: All references verified against original publications.
+  DSASSASSIN corrected to Chen et al., HPCA 2026 (was wrong authors/year).
+  SparseBleed, CHIP, Lasso corrected to full author lists and 2026 dates.
+  Lou et al. corrected to J. Lou with full author list, DOI, page numbers.
+  Unverifiable patent reference removed entirely.
+
+- Counter selector count: Corrected "remaining 8" to "remaining 7"
+  (11 total - 4 tested = 7).
+
+- Exp 5a accuracy: Corrected to 29,912/30,000 (99.7%) with explanation
+  of the 88 mismatches (8 drain windows of 11 samples each).
+
+- Hardware coverage: Updated to note two PFs used (dlb0 and dlb1).
+
+- 10 scientific inconsistencies fixed (see paper for details).
+
+- Walkthroughs added: Appendix C (ordered scheduling), Appendix D
+  (classification example with confusion matrices).
+
+- Figure 10 redesigned: dropped max (which dwarfed p50/p99), narrowed
+  y-axis, added value labels; caption renamed from "distributions."
+
+- Performance discussion expanded: 1800 k/s saturation data added to
+  both tables; pairwise comparison paragraph added for imbalanced case.

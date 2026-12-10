@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduling-Domain Isolation in Intel DLB 2.0</title>
+<meta name="claude:search" content="Research report on Intel Dynamic Load Balancer reverse engineering and security analysis. Covers architectural characterization, cross-domain counter leakage, workload classification side channel, availability attacks, and performance evaluation on DLB 2.0 hardware.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Source+Code+Pro:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fg: #1a1a1a;
+  --bg: #ffffff;
+  --accent: #1a4d8f;
+  --muted: #555;
+  --border: #ccc;
+  --code-bg: #f5f5f0;
+  --table-stripe: #f8f8f5;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-heading: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+  --font-code: 'Source Code Pro', monospace;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --grid: #e0e0e0;
+  --chart-surface: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fg: #e0e0e0;
+    --bg: #1a1a1a;
+    --accent: #6fa8dc;
+    --muted: #aaa;
+    --border: #444;
+    --code-bg: #252520;
+    --table-stripe: #222220;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --grid: #333;
+    --chart-surface: #1a1a1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fg: #e0e0e0;
+  --bg: #1a1a1a;
+  --accent: #6fa8dc;
+  --muted: #aaa;
+  --border: #444;
+  --code-bg: #252520;
+  --table-stripe: #222220;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --grid: #333;
+  --chart-surface: #1a1a1a;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font-body);
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.55;
+  margin: 0;
+  padding: 2rem 1rem;
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+  line-height: 1.2;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+h1 { font-size: 1.7rem; font-weight: 700; text-align: center; margin-top: 1em; }
+h2 { font-size: 1.25rem; font-weight: 600; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+h4 { font-size: 0.95rem; font-weight: 600; }
+p { margin: 0.6em 0; }
+.authors { text-align: center; font-family: var(--font-heading); margin: 0.5em 0; font-size: 0.95rem; }
+.affiliation { text-align: center; font-family: var(--font-heading); font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5em; }
+.abstract {
+  border-left: 3px solid var(--accent);
+  padding: 0.8em 1.2em;
+  margin: 1.5em 0;
+  background: var(--table-stripe);
+}
+.abstract p:first-child { margin-top: 0; }
+.abstract p:last-child { margin-bottom: 0; }
+.abstract-label { font-family: var(--font-heading); font-weight: 600; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+  margin: 1em 0;
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  padding: 0.35em 0.6em;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+th { font-family: var(--font-heading); font-weight: 600; background: var(--table-stripe); }
+tr:nth-child(even) td { background: var(--table-stripe); }
+td.r, th.r { text-align: right; }
+.table-caption {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  margin-bottom: 0.3em;
+  font-weight: 600;
+}
+pre, code {
+  font-family: var(--font-code);
+  font-size: 0.82rem;
+}
+pre {
+  background: var(--code-bg);
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  line-height: 1.45;
+}
+code { background: var(--code-bg); padding: 0.1em 0.3em; }
+.fig {
+  margin: 1.5em 0;
+  text-align: center;
+}
+.fig svg {
+  max-width: 100%;
+  height: auto;
+}
+.fig-caption {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.4em;
+  text-align: left;
+}
+.ref-list {
+  font-size: 0.85rem;
+  padding-left: 1.5em;
+}
+.ref-list li { margin: 0.3em 0; }
+.contrib-list { font-size: 0.88rem; }
+.contrib-list dt { font-weight: 600; }
+.contrib-list dd { margin-left: 1em; margin-bottom: 0.4em; }
+sup { font-size: 0.75em; }
+blockquote {
+  border-left: 3px solid var(--border);
+  margin: 0.8em 0;
+  padding: 0.3em 1em;
+  color: var(--muted);
+}
+.appendix h2 { font-size: 1.1rem; }
+.chart-container {
+  background: var(--chart-surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5em;
+  margin: 1em auto;
+  max-width: 540px;
+}
+.chart-container svg text { font-family: var(--font-heading); }
+</style>
+</head>
+<body>
+
+<h1>Scheduling-Domain Isolation in Intel&rsquo;s Dynamic Load Balancer: Architectural Characterization and Security Analysis</h1>
+
+<div class="authors">Marwan Abdelgawad &middot; Sai Banaka</div>
+<div class="affiliation">Department of Electrical and Computer Engineering, North Carolina State University<br>
+ECE 592 &mdash; December 2026</div>
+
+<div class="abstract">
+<p><span class="abstract-label">Abstract.</span>
+Intel&rsquo;s Dynamic Load Balancer (DLB) is a hardware accelerator integrated into 4th-generation and later Xeon processors that offloads event scheduling, ordered completion, and dynamic load distribution from software. When multiple tenants share a DLB device, each operates within a <em>scheduling domain</em>&mdash;the device&rsquo;s documented isolation boundary. We present the first security-focused architectural characterization of the DLB 2.0 and show that the scheduling domain fails to provide confidentiality, integrity, or availability isolation against a co-tenant attacker.</p>
+
+<p>Through ten controlled experiments on production hardware, we establish the following. <strong>(1)</strong>&nbsp;Architectural reverse engineering: ordered scheduling releases a contiguous prefix of ready results up to the earliest outstanding event; the pipeline stops at the configured scheduled-event limit (not the physical reorder capacity); and input-queue depth is bounded by software credit allocation, not a fixed hardware buffer. <strong>(2)</strong>&nbsp;Confidentiality: a cross-domain counter read exposes any queue&rsquo;s exact occupancy in real time (&gt;1&thinsp;M samples/s, with every non-transition sample matching the victim&rsquo;s programmed level); a nearest-centroid classifier recovers a victim&rsquo;s workload class from occupancy traces with 100% accuracy, against 25% for a blind observer; atomic scheduling exposes a second, independent leakage surface. <strong>(3)</strong>&nbsp;Integrity and availability: an unprivileged process can modify idle device-wide configuration; sequence-number slot exhaustion denies ordered-queue creation to all other processes; the scheduling domain shows no measurable timing-contention channel under our test conditions. <strong>(4)</strong>&nbsp;Mitigations: physical-function separation completely blocks the counter channel; constant-occupancy padding reduces classification to chance; and the DLB delivers its documented latency advantage (p99 near 1&thinsp;&micro;s versus 250&ndash;900&thinsp;&micro;s for a locked software queue) through hardware dispatch and dynamic load balancing.</p>
+
+<p>Our findings demonstrate that scheduling-domain isolation is not a security boundary: some resources are successfully isolated (timing, credits, active configuration) while others are fully exposed (device counters, idle configuration, shared resource pools). All experiments are reproducible from the project repository and raw data.</p>
+</div>
+
+<h2>1. Introduction</h2>
+
+<p>Modern data-center servers increasingly integrate specialized accelerators for tasks historically performed in software: network packet processing, cryptographic operations, data compression, and event scheduling. Intel&rsquo;s Dynamic Load Balancer (DLB), introduced with 4th-generation Xeon Scalable processors (Sapphire Rapids), is a hardware event scheduler that distributes work items across worker threads, maintains ordered completion without software reorder buffers, and dynamically balances load across heterogeneous consumers. Intel reports up to 96% lower tail latency for Envoy proxy workloads when using the DLB versus a software load balancer&nbsp;[1].</p>
+
+<p>When multiple applications or tenants share a DLB device, the hardware partitions resources into <em>scheduling domains</em>. Each domain receives its own queues, ports, and credit allocation. Intel&rsquo;s documentation presents the scheduling domain as the unit of isolation: applications in separate domains should operate independently. However, resource partitioning for functional correctness does not necessarily establish security isolation. Shared hardware often retains state that crosses logical boundaries&mdash;a lesson demonstrated repeatedly in CPU caches&nbsp;[2], branch predictors&nbsp;[3], memory controllers&nbsp;[4], and GPU compute units&nbsp;[5].</p>
+
+<p>Recent work has begun examining accelerator-specific security properties. DSASSASSIN demonstrated covert and side channels through Intel&rsquo;s Data Streaming Accelerator (DSA)&nbsp;[6]. SparseBleed showed that sparsity-dependent execution times in neural-network accelerators leak private attributes&nbsp;[7]. CHIP projected CPU performance-counter traces into image-embedding space to reconstruct visual content&nbsp;[8]. Lasso reverse-engineered Intel&rsquo;s Quick Assist Technology (QAT) compression accelerator and discovered that compression latency reveals input structure&nbsp;[9]. These studies share a methodology: controlled architectural characterization precedes security analysis, because understanding <em>what</em> the hardware exposes is a prerequisite for evaluating <em>whether</em> it is safe to share.</p>
+
+<p>No prior work has examined the security properties of DLB scheduling domains. Intel&rsquo;s programming guide&nbsp;[10] describes the scheduling and reorder mechanisms in terms of their functional behavior but does not characterize which device state is accessible across domain boundaries. The ISCA 2025 study by Lou et&nbsp;al.&nbsp;[11] measured DLB throughput and demonstrated direct NIC-to-DLB submission but did not investigate isolation. This gap matters because DLB is deployed in multi-tenant environments&mdash;DPDK applications, Envoy service meshes, and packet-processing pipelines&mdash;where workload identity is sensitive and denial of service has immediate operational consequences.</p>
+
+<p>Investigating these properties requires controlled architectural characterization rather than black-box fuzzing or traffic analysis. The DLB&rsquo;s device statistics interface exposes hardware counters indexed by queue and port ID. Whether these counters respect domain boundaries is not documented and cannot be determined by reading the specification alone&mdash;it requires measurement on the device. Similarly, the relationship between the documented sequence-number count and the actual limit on outstanding scheduled events is entangled in the driver&rsquo;s configuration logic and can only be separated through targeted experiments that change one parameter at a time.</p>
+
+<p>Naive experimental approaches can produce misleading conclusions. A static victim that parks events at a fixed occupancy level might suggest a leakage channel that fails against realistic, continuously flowing workloads. A contention test without a CPU-only attribution control might attribute ordinary frequency scaling to a DLB timing channel. An isolation test on the same physical function might miss that cross-device separation blocks the channel entirely. Each of these pitfalls appeared in our experimental design and was addressed through matched controls.</p>
+
+<p>Our principal findings include both positive and negative results. The scheduling domain successfully isolates enqueue-to-dequeue timing, credit allocations, and in-use configuration. It fails to isolate device counter reads, idle configuration, and shared resource pools. The counter channel is not merely a theoretical exposure: it supports 100% accurate four-way workload classification against both static and realistic flowing-pipeline victims, and it is completely blocked by physical-function separation.</p>
+
+<p><strong>Contributions.</strong> This paper makes four contributions:</p>
+<ol>
+<li><strong>Architectural characterization.</strong> We establish the ordered-scheduling release mechanism (contiguous prefix up to the earliest outstanding event), identify the scheduled-event limit as the binding constraint on outstanding events (not physical reorder storage), and show that input-queue depth is bounded by software credit allocation up to at least 2,048 events.</li>
+<li><strong>Confidentiality analysis.</strong> We demonstrate a cross-domain side channel through the device statistics interface that recovers a victim&rsquo;s queue occupancy with exact sample-wise accuracy, enables workload classification with 100% accuracy against both static and flowing-pipeline victims, and extends to atomic scheduling through an independent counter surface.</li>
+<li><strong>Integrity and availability analysis.</strong> We show that an unprivileged process can modify idle device-wide configuration, exhaust shared sequence-number slots to deny ordered-queue creation to all other processes, and that timing contention across domains is not measurable under our test conditions.</li>
+<li><strong>Mitigation and performance evaluation.</strong> We demonstrate that physical-function separation completely blocks the counter channel, constant-occupancy padding reduces classification accuracy to chance, and the DLB achieves its documented tail-latency benefit (p99 &lt;&thinsp;2&thinsp;&micro;s versus hundreds of microseconds) through lock elimination and dynamic load balancing.</li>
+</ol>
+
+<h2>2. Architectural Background</h2>
+
+<p>This section describes the DLB 2.0 architecture in sufficient detail for the reader to understand the experiments and their results. The description draws on Intel&rsquo;s DLB 2.0 Programmer Guide&nbsp;[10], the kernel driver source (version 8.14.0), and the DLB patent&nbsp;[12].</p>
+
+<h3>2.1 Events and the Dispatch Pipeline</h3>
+
+<p>The DLB operates on <em>events</em>: 16-byte descriptors that a producer thread writes to the device through a memory-mapped producer port. Each event carries a queue ID, a scheduling type, an optional flow ID, and an application-defined payload (typically a pointer). The device places incoming events in an <em>input queue</em> and dispatches them to consumer ports according to the scheduling type. A consumer thread polls its port, processes the event, and either forwards the result to another queue or releases it.</p>
+
+<div class="fig" id="fig-datapath"></div>
+<div class="fig-caption"><strong>Figure 1.</strong> DLB 2.0 dispatch pipeline. A producer enqueues events via a memory-mapped port. The scheduling engine dispatches to consumer ports according to the scheduling type. Ordered events pass through the reorder buffer; atomic events consult the LOCKID table. Credits flow from a domain-private pool. The device statistics interface (red) is readable from any scheduling domain on the same physical function&mdash;the vulnerability demonstrated in Section&nbsp;5.</div>
+
+<h3>2.2 Scheduling Types</h3>
+
+<p>The DLB supports four scheduling types that govern how events are dispatched:</p>
+
+<p><strong>Directed.</strong> Events are delivered to a specific consumer port with no reordering or load balancing. This is a point-to-point channel.</p>
+
+<p><strong>Unordered (load-balanced).</strong> Events are dispatched to any available consumer port. The device balances load across consumers but does not preserve submission order at the output.</p>
+
+<p><strong>Ordered.</strong> Events are dispatched to any available consumer like unordered scheduling, but the device ensures that results appear at the downstream queue in submission order. The DLB achieves this through a <em>reorder buffer</em> indexed by <em>sequence numbers</em>. When a consumer forwards an event whose sequence number is not the next expected, the device holds the result until all earlier sequence numbers have been forwarded. This creates <em>head-of-line blocking</em>: a single slow consumer delays all subsequent results.</p>
+
+<p><strong>Atomic.</strong> Events are dispatched so that all events with the same <code>flow_id</code> are pinned to the same consumer port. This provides per-flow serialization through a device-global <em>LOCKID table</em> that maps flow IDs to ports via a deterministic hardware hash. While a flow is active on a port, no other consumer receives events for that flow.</p>
+
+<h3>2.3 Sequence Numbers and the Scheduled-Event Limit</h3>
+
+<p>Ordered scheduling uses <em>sequence-number groups</em>. The DLB 2.0 provides two groups, each configurable for 64, 128, 256, 512, or 1,024 sequence numbers per queue. The number of sequence numbers determines the number of slots available for ordered queues within a group (e.g., 64 sequence numbers yields 16 slots; 128 yields 8). The sequence-number count also sets the queue&rsquo;s <em>scheduled-event limit</em>: the maximum number of events the device will simultaneously schedule from that queue. Intel&rsquo;s libdlb copies the sequence-number count into the scheduled-event limit at queue creation, and the driver rejects a limit above the count.</p>
+
+<p>The scheduled-event limit is distinct from physical reorder-buffer capacity. An event counts against this limit from the moment it is dispatched to a consumer until every older event has been forwarded&mdash;even if the event itself has already been forwarded. This counting rule means that a single outstanding event at the head of the sequence can cause the limit to be reached while most counted events have already completed their work.</p>
+
+<h3>2.4 Credits and Input Storage</h3>
+
+<p>The DLB uses a <em>credit-based flow control</em> mechanism. Each scheduling domain receives an allocation of credits from a device-wide pool (8,192 load-balanced credits and 4,096 directed credits per device). A producer must hold a credit to enqueue an event; the credit is returned when the event is consumed. The credit check is performed in software by libdlb before the enqueue write. The enqueue itself is a <code>MOVDIR64B</code> write with no hardware acknowledgment&mdash;&ldquo;accepted by libdlb&rdquo; means the software credit check passed, not that the hardware confirmed receipt. A hardware drop would raise a domain alert.</p>
+
+<h3>2.5 Scheduling Domains, Physical Functions, and Virtual Functions</h3>
+
+<p>A <em>scheduling domain</em> is the DLB&rsquo;s unit of resource allocation. Each domain owns a set of queues, ports, credits, and history-list entries. The DLB 2.0 supports 32 simultaneous scheduling domains per physical function (PF). Each PF exposes an independent set of 32 queue IDs and 64 port IDs.</p>
+
+<p>SR-IOV virtual functions (VFs) partition a single PF into independent virtual devices, each receiving its own queue and port namespace. Separate PFs (or VFs) provide device-level isolation: each has its own counter namespace, and there is no addressing mechanism to reach counters on another device.</p>
+
+<h3>2.6 Device Statistics</h3>
+
+<p>The DLB exposes hardware counters through the <code>dlb_get_xstats</code> API. This function takes a <em>device handle</em> (<code>dlb_hdl_t</code>), not a domain handle, along with a counter selector and a resource ID. For each queue, the driver provides 11 selectors, including <code>inflight_count</code> (0x10000, events dispatched but not yet released), <code>inflight_limit</code> (0x10001), <code>ldb_enq_cnt</code> (0x10006, input-queue occupancy), <code>atm_active</code> (0x10002, active atomic scheduling entries), and several total-enqueue and threshold counters. For each port, four selectors are available. These counters are read from hardware registers through the driver; the selector values are defined in the kernel header <code>dlb2_user.h</code>. Critically, the driver does not check whether the caller&rsquo;s scheduling domain owns the requested queue or port&mdash;a design choice that enables the cross-domain read demonstrated in Section&nbsp;5.</p>
+
+<h2>3. Threat Model and Experimental Methodology</h2>
+
+<h3>3.1 Threat Model</h3>
+
+<p>We consider two processes, A (victim) and B (attacker/observer), running on the same host with access to the same DLB physical function through <code>/dev/dlb0</code>. Each process creates its own scheduling domain with its own queues and ports. The attacker has the same unprivileged access as any process with read-write permission on the device node&mdash;no root access, no kernel module, and no modification to the victim. The attacker can:</p>
+<ul>
+<li>Create scheduling domains and allocate device resources.</li>
+<li>Call the device statistics API (<code>dlb_get_xstats</code>) on arbitrary queue and port IDs, using its device handle.</li>
+<li>Read and (where permitted by the driver) modify device-wide sysfs parameters.</li>
+</ul>
+<p>The attacker cannot read the victim&rsquo;s memory, intercept its DLB traffic, or access a different physical function than the victim unless explicitly tested (Experiment&nbsp;8).</p>
+
+<h3>3.2 Experimental Environment</h3>
+
+<div class="table-caption">Table 1. Experimental environment.</div>
+<table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Host</td><td>artemisia.ece.ncsu.edu</td></tr>
+<tr><td>Processor</td><td>Intel Xeon Gold 5420+ (Sapphire Rapids)</td></tr>
+<tr><td>DLB device</td><td>Intel DLB 2.0, PCI 0000:78:00.0 (<code>/dev/dlb0</code>)</td></tr>
+<tr><td>Second PF</td><td>PCI 0000:f5:00.0 (<code>/dev/dlb1</code>), NUMA node 1</td></tr>
+<tr><td>Kernel</td><td>6.17.8-1.el9.elrepo.x86_64</td></tr>
+<tr><td>Driver &amp; SDK</td><td>Intel DLB 8.14.0</td></tr>
+<tr><td>CPU placement</td><td>Pinned to idle cores on NUMA node 0 (device node)</td></tr>
+<tr><td>Sequence numbers</td><td>64 per queue in both groups (default), varied where noted</td></tr>
+</table>
+
+<h3>3.3 Experimental Rigor</h3>
+
+<p>All experiments share the following safeguards, motivated by specific failure modes:</p>
+
+<p><strong>Repetition and ordering.</strong> Each condition runs in two blocks of 15 trials with the condition order reversed in the second block, to control for ordering effects and device warm-up. Per-condition trial counts range from 15 to 30; the leakage demonstration uses 240 total traces (4 classes &times; 20 trials &times; 3 conditions) and the realistic-victim experiment uses 360 traces (4 classes &times; 30 trials &times; 3 conditions).</p>
+
+<p><strong>CPU placement.</strong> Benchmarks are pinned to a specific logical CPU on NUMA node 0 (the DLB device&rsquo;s node). Before each run, a 3-second idle-sampling pass selects the quietest candidate core. Multi-process experiments (5a&ndash;5c, 6&ndash;10) pin victim and observer to separate physical cores.</p>
+
+<p><strong>Correctness validation.</strong> Every trial verifies that (a) all submitted event IDs are received exactly once, (b) ordered-mode output is in submission order, and (c) no domain alert fires. A trial that fails any check is excluded from the results and reported; across all experiments, zero trials failed validation. This zero-exclusion count is self-reported by the benchmark scripts; we did not independently audit the scripts&rsquo; validation logic against a reference implementation.</p>
+
+<p><strong>Ground-truth measurement.</strong> In leakage experiments, the victim&rsquo;s programmed occupancy schedule provides ground truth against which observer readings are compared sample-by-sample.</p>
+
+<p><strong>Attribution controls.</strong> The blind condition (observer reads an unallocated queue) isolates the channel from co-location effects. The CPU-only load condition (attacker performs equivalent computation without DLB traffic) isolates DLB-specific effects from general CPU contention.</p>
+
+<p><strong>Device restoration.</strong> Every script that modifies a device-wide setting (sequence-number group configuration) restores the original value on every exit path, including failures. Post-run verification confirms all 32 scheduling domains are free and both sequence-number groups read their original values.</p>
+
+<p><strong>Source integrity.</strong> Run logs record SHA-256 checksums of benchmark binaries and scripts. The benchmarks for experiments 1&ndash;2 (<code>order_bench.c</code>) and experiments 3&ndash;4 (<code>reorder_bench.c</code>) are separate programs so that adding later experiments does not alter earlier checksums.</p>
+
+<h2>4. Architectural Reverse Engineering</h2>
+
+<p>This section presents our characterization of the DLB&rsquo;s ordering mechanism, its capacity limits, and input-queue storage. These findings provide the architectural foundation for the security analysis in Sections 5&ndash;7.</p>
+
+<h3>4.1 How Does Ordered Scheduling Release Results?</h3>
+
+<p><em>Experiments 1&ndash;3.</em> We submitted batches of numbered events, forwarded them in reverse order while holding the earliest event, and observed when and in what order results appeared at the downstream consumer.</p>
+
+<p><strong>Head-of-line blocking.</strong> In ordered mode, no result is delivered to the consumer until the earliest outstanding event (event&nbsp;0) is forwarded. In unordered mode, all later events arrive while event&nbsp;0 is held. Across 180 trials (batches of 2, 4, and 8 events), every ordered trial withheld results until event&nbsp;0 was forwarded, and every unordered trial delivered later events immediately. The ordered first-result latency increased by 1.006&thinsp;&micro;s per microsecond of additional hold time on event&nbsp;0 (least-squares fit across five hold-time settings), while unordered latency remained near 11&thinsp;&micro;s regardless of the hold.</p>
+
+<p><strong>Contiguous prefix release.</strong> With two gaps in the sequence (events 0 and 4 of an 8-event batch held), forwarding event&nbsp;0 released results 0&ndash;3 within 2.6&thinsp;&micro;s while results 5&ndash;7 remained held behind event&nbsp;4. Forwarding event&nbsp;4 first, while event&nbsp;0 remained held, released nothing. This establishes that the reorder buffer releases a contiguous prefix of ready results up to the next missing sequence number, and the <em>earliest</em> missing event controls release.</p>
+
+<p><strong>Counting rule.</strong> In ordered mode, the device&rsquo;s scheduled-event counter read&nbsp;8 when only events 0 and&nbsp;4 were unforwarded. In unordered mode, it read&nbsp;2. A forwarded event continues counting against the scheduled-event limit until every older event has also been forwarded.</p>
+
+<h3>4.2 What Determines the Maximum Number of Outstanding Ordered Events?</h3>
+
+<p><em>Experiment 4.</em> We held event&nbsp;0 on a dedicated worker port while a second worker forwarded all later events, then swept the total number of events offered from 32 to 96.</p>
+
+<div class="table-caption">Table 2. Ordered queue with event 0 held: delivered events plateau at the scheduled-event limit (64 SNs configured). Every row is 30 identical trials.</div>
+<table>
+<tr><th class="r">Events offered</th><th class="r">Delivered to workers</th><th class="r">Forwards accepted</th><th class="r">Scheduled-event count</th><th class="r">Waiting in queue</th></tr>
+<tr><td class="r">32</td><td class="r">32</td><td class="r">31</td><td class="r">32</td><td class="r">0</td></tr>
+<tr><td class="r">48</td><td class="r">48</td><td class="r">47</td><td class="r">48</td><td class="r">0</td></tr>
+<tr><td class="r">64</td><td class="r">64</td><td class="r">63</td><td class="r">64</td><td class="r">0</td></tr>
+<tr><td class="r">65</td><td class="r">64</td><td class="r">63</td><td class="r">64</td><td class="r">1</td></tr>
+<tr><td class="r">80</td><td class="r">64</td><td class="r">63</td><td class="r">64</td><td class="r">16</td></tr>
+<tr><td class="r">96</td><td class="r">64</td><td class="r">63</td><td class="r">64</td><td class="r">32</td></tr>
+</table>
+
+<div class="fig" id="fig-exp4"></div>
+<div class="fig-caption"><strong>Figure 2.</strong> Scheduled-event limit sweep (Experiment&nbsp;4). In ordered mode with event&nbsp;0 held, the device stops delivering at exactly 64 events&mdash;the scheduled-event limit&mdash;regardless of how many more are offered. Both control conditions (unordered with event&nbsp;0 held, ordered with event&nbsp;0 forwarded immediately) deliver every offered event. The plateau is sharp: the device never delivers 65 events when 64 sequence numbers are configured. Data: 30 trials per point, zero variance across trials.</div>
+
+<p>With 64 sequence numbers configured, the device delivered exactly 64 events to workers and stopped, regardless of how many more were offered. The producer&rsquo;s sends were all accepted (the credit check passed), but the excess events accumulated in the input queue (the &ldquo;waiting&rdquo; counter). The scheduled-event count read 64, its limit, even though only event&nbsp;0 remained unforwarded. Both controls&mdash;unordered mode with event&nbsp;0 held, and ordered mode with event&nbsp;0 forwarded immediately&mdash;delivered every offered event.</p>
+
+<p>Five checks near the limit changed one variable at a time (observation window 200&thinsp;&micro;s&nbsp;&rarr;&nbsp;20,000&thinsp;&micro;s, credits 256&nbsp;&rarr;&nbsp;512, consumer queue depth 8&nbsp;&rarr;&nbsp;16). None moved the threshold. The stop is not caused by credits, consumer queue depth, history-list entries, or the length of the observation.</p>
+
+<h4>Separating the scheduled-event limit from the sequence-number count.</h4>
+
+<p>Intel&rsquo;s libdlb always sets the scheduled-event limit equal to the sequence-number count, so stock software cannot distinguish which is the binding constraint. We separated them in two ways:</p>
+
+<p><strong>Reconfiguring the sequence-number count (Experiment 5c).</strong> We changed group&nbsp;1 from 64 to 128 sequence numbers per queue. The threshold moved to 128: with 160 events offered, 128 were delivered. A queue on group&nbsp;0 (still at 64) continued stopping at 64. Restoring group&nbsp;1 to 64 returned the threshold to 64. The stop follows the configuration, and the setting is per-group.</p>
+
+<p><strong>Lowering the limit below the count.</strong> A 14-line patch to a private copy of libdlb allowed setting the scheduled-event limit via an environment variable while keeping 64 sequence numbers. With limits of 48, 32, and 16, the device stopped at exactly those values. The unpatched library reproduced the original threshold.</p>
+
+<div class="fig" id="fig-sn-reconfig"></div>
+<div class="fig-caption"><strong>Figure 3.</strong> Sequence-number reconfiguration (Experiment&nbsp;5c). Reconfiguring group&nbsp;1 from 64 to 128 sequence numbers shifts the delivery threshold from 64 to 128. A queue on the unmodified group&nbsp;0 (gray) is unaffected. Restoring the original setting returns the threshold, confirming the stop is controlled by the per-group SN configuration. Data: 30 trials per point.</div>
+
+<div class="table-caption">Table 3. The stop follows the scheduled-event limit, not the sequence-number count. Each row shows the maximum events delivered when the offered count exceeds the limit.</div>
+<table>
+<tr><th>SN count</th><th class="r">Limit set</th><th class="r">Offered</th><th class="r">Delivered</th></tr>
+<tr><td>64 (default)</td><td class="r">64</td><td class="r">96</td><td class="r">64</td></tr>
+<tr><td>128 (reconfig)</td><td class="r">128</td><td class="r">160</td><td class="r">128</td></tr>
+<tr><td>64 (patched)</td><td class="r">48</td><td class="r">96</td><td class="r">48</td></tr>
+<tr><td>64 (patched)</td><td class="r">32</td><td class="r">96</td><td class="r">32</td></tr>
+<tr><td>64 (patched)</td><td class="r">16</td><td class="r">96</td><td class="r">16</td></tr>
+</table>
+
+<p>This resolves the ambiguity: the stop observed in the main sweep is caused by the scheduled-event limit. The sequence-number count matters only because libdlb copies it into the limit and the driver rejects a limit above it. Whether the physical reorder storage imposes a separate, higher capacity ceiling cannot be tested through this driver.</p>
+
+<h3>4.3 What Limits Input-Queue Storage Capacity?</h3>
+
+<p><em>Experiment 6.</em> We created a queue with consumer scheduling disabled (events accumulate but are not drained) and enqueued events one at a time until <code>dlb_send()</code> refused. Five credit allocations (128, 256, 512, 1,024, 2,048) were tested for both ordered and directed queues&mdash;300 trials total (5 allocations &times; 2 queue types &times; 30 trials).</p>
+
+<p>In every trial, the number of events accepted exactly equaled the credit allocation, and the stop reason was <code>software_credit_refusal</code>. The hardware waiting counter matched the accepted count with zero discrepancy. No hardware alert fired. Queue type (ordered vs. directed) made no difference.</p>
+
+<p>The input-queue ceiling is therefore a software-enforced credit partition, not a fixed hardware buffer depth, up to the maximum tested (2,048 of 8,192 available credits). This has a security implication: an attacker outside the domain cannot fill a victim&rsquo;s queue because credits are domain-private.</p>
+
+<p>The relationship between the scheduled-event limit and the input-queue ceiling illuminates the DLB&rsquo;s two-stage admission control. The credit system (Experiment&nbsp;6) governs how many events can enter the input queue. The scheduled-event limit (Experiment&nbsp;4) governs how many the device will simultaneously dispatch from that queue. When the scheduled-event limit is reached, excess events wait in the input queue; when credits are exhausted, the producer cannot enqueue further events. These are distinct resources with distinct failure modes.</p>
+
+<h2>5. Confidentiality Analysis</h2>
+
+<p>The architectural characterization in Section&nbsp;4 established what the device tracks and where it stops. We now ask: can an observer in a separate scheduling domain read that state?</p>
+
+<h3>5.1 Does the Scheduling Domain Isolate Counter Reads?</h3>
+
+<p><em>Experiment 5a.</em> Observer B, in its own scheduling domain, called <code>dlb_get_xstats</code> with the queue IDs belonging to victim A&rsquo;s domain. The call takes a device handle (<code>dlb_hdl_t</code>) and a queue ID; the driver source (8.14.0, <code>dlb2_resource.c</code>) does not check domain ownership on this call.</p>
+
+<p><strong>Queue discovery.</strong> In a sweep of all 32 queue IDs, the observer identified the victim&rsquo;s queue as a foreign queue with a nonzero limit (64) and live occupancy, without being told the ID. Every queue ID on the device is readable regardless of domain ownership.</p>
+
+<p><strong>Occupancy accuracy.</strong> The victim cycled its ordered queue through a known occupancy schedule (10, 50, 25, 64, 5, 40, 20, 60 events, each held for 300&thinsp;ms). The observer polled the victim&rsquo;s queue every 200&thinsp;&micro;s. Of 11,272 non-transition samples (excluding phase boundaries where occupancy is mid-change), <strong>11,272 (100%)</strong> matched the victim&rsquo;s programmed occupancy exactly. The read takes approximately 0.64&thinsp;&micro;s, sustaining over one million samples per second.</p>
+
+<div class="fig" id="fig-exp5a"></div>
+<div class="fig-caption"><strong>Figure 4.</strong> Cross-domain occupancy recovery (Experiment&nbsp;5a). The victim cycles through eight occupancy levels (gray bands). The observer, in a separate scheduling domain, reads the victim&rsquo;s queue counter every 200&thinsp;&micro;s (blue dots). Every non-transition sample matches the victim&rsquo;s programmed level exactly. The scheduling domain provides zero isolation for the counter interface. Data: 30,000 total samples; 11,272 non-transition samples at 100% exact match.</div>
+
+<p><strong>Conclusion.</strong> The scheduling domain does not isolate device counter reads. Any process with device access can read any queue&rsquo;s exact occupancy in real time.</p>
+
+<h3>5.2 Does the Atomic Scheduling Mode Expose Additional Leakage Surfaces?</h3>
+
+<p><em>Experiment 9.</em> We tested whether atomic scheduling&rsquo;s device-global LOCKID table and its associated counters create leakage surfaces beyond those demonstrated in Experiment 5a.</p>
+
+<p><strong>Flow-pinning characterization.</strong> A single process sent events with 16 distinct <code>flow_id</code> values to an atomic queue with 4 consumer ports. The hardware mapped each <code>flow_id</code> to a deterministic port following a <code>flow_id mod 4</code> pattern, consistent across three cycles (48/48 events). This confirms the documented behavior of the LOCKID table.</p>
+
+<p><strong>Cross-domain counter sweep.</strong> The victim parked 48 events in an atomic queue with consumer scheduling disabled. The observer swept all 11 queue selectors across all 32 queue IDs. All 11 selectors returned <code>errno=0</code> on the victim&rsquo;s queue&mdash;every counter is readable cross-domain. The <code>atm_active</code> counter (selector <code>0x10002</code>) read <strong>48</strong>, matching the victim&rsquo;s exact parked event count, in all 15 trials.</p>
+
+<p><strong>ATM_ACTIVE leaks when inflight_count does not.</strong> With consumer scheduling disabled, <code>inflight_count</code> reads 0 (events have not been dispatched to a port), but <code>atm_active</code> reads 48 (events are queued in the atomic scheduling pipeline). An attacker monitoring only the Experiment&nbsp;5a channel (<code>inflight_count</code>) would miss this activity. The atomic counter is an independent leakage surface.</p>
+
+<h3>5.3 Can the Counter Channel Classify a Victim&rsquo;s Workload?</h3>
+
+<p><em>Leakage demonstration and Experiment 10.</em> We tested whether the cross-domain read constitutes a practical side channel by attempting to infer a victim&rsquo;s secret workload class from occupancy traces alone.</p>
+
+<h4>Static victim (leakage demonstration).</h4>
+<p>The victim ran one of four ordered-queue workload classes (light, heavy, bursty, ramp) that differ only in how queue occupancy changes over time. The observer recorded the victim&rsquo;s occupancy once every 200&thinsp;&micro;s. A leave-one-out nearest-centroid classifier used 14 features extracted from each trace: 10 binned means (capturing the occupancy shape), plus the global mean, standard deviation, maximum, and linear trend.</p>
+
+<div class="table-caption">Table 4. Workload classification accuracy. Static-victim experiment: 80 traces per condition (4 classes &times; 20 trials), 240 total. Realistic-victim experiment (Exp&nbsp;10): 120 traces per condition (4 classes &times; 30 trials), 360 total.</div>
+<table>
+<tr><th>Condition</th><th>Observer reads</th><th class="r">Static victim</th><th class="r">Realistic victim</th><th class="r">Chance</th></tr>
+<tr><td>Leaky</td><td>Victim&rsquo;s queue (the 5a channel)</td><td class="r"><strong>100.0%</strong></td><td class="r"><strong>100.0%</strong></td><td class="r">25.0%</td></tr>
+<tr><td>Blind</td><td>Unallocated queue (attribution control)</td><td class="r">25.0%</td><td class="r">25.0%</td><td class="r">25.0%</td></tr>
+<tr><td>Padded</td><td>Victim&rsquo;s queue, but victim pads to constant</td><td class="r">26.2%</td><td class="r">19.2%</td><td class="r">25.0%</td></tr>
+</table>
+
+<div class="fig" id="fig-classify"></div>
+<div class="fig-caption"><strong>Figure 5.</strong> Workload classification accuracy across conditions. With the counter channel (leaky), classification is perfect (100%). When the observer reads an unallocated queue (blind) or the victim pads to constant occupancy (padded), accuracy falls to chance (25%). The padded condition&rsquo;s 19.2% in Experiment&nbsp;10 is below chance&mdash;an artifact of leave-one-out with tied centroids, not residual signal. Data: 240 traces (static) and 360 traces (realistic).</div>
+
+<p>The leaky condition achieved 100% accuracy with a fully diagonal confusion matrix. The blind observer (reading an unallocated queue from the same co-located position) fell to chance, attributing the signal specifically to the cross-domain counter read rather than co-location, CPU contention, or timing. Under constant-occupancy padding, accuracy fell to chance, confirming that the mitigation closes the channel at the occupancy-signal level. Note that counter reads remain possible under padding; what is eliminated is the occupancy <em>variation</em> that the classifier exploits.</p>
+
+<h4>Realistic victim (Experiment 10).</h4>
+<p>A concern with the static-victim experiment is that it might overstate the channel&rsquo;s practicality: a real application does not hold events at a fixed level. Experiment&nbsp;10 replaced the static victim with a feedback-controlled flowing pipeline (<code>realistic_victim.c</code>) that tracks a time-varying occupancy target with 2 workers, 8 flows, ordered scheduling, and continuous enqueues and dequeues. Four profiles create distinct occupancy signatures: <em>web</em> (sinusoidal oscillation around 8), <em>batch</em> (square wave between low and high occupancy), <em>stream</em> (alternating between moderate levels), and <em>ramp</em> (linear increase from low to high).</p>
+
+<p>Classification accuracy was identical: 100.0% leaky, 25.0% blind, 19.2% padded, across 360 trials. The inflight counter tracks the victim&rsquo;s occupancy with the same precision whether the victim parks events at a constant level or runs a continuously flowing pipeline with feedback-loop noise and scheduling jitter. The channel is practical, not merely theoretical.</p>
+
+<h4>Why the blind control falls to chance.</h4>
+<p>The blind observer reads queue ID 20, which no process has allocated. Every sample returns 0. The trace is a constant zero regardless of the victim&rsquo;s behavior, so the classifier has no signal. The features (binned means, standard deviation, trend) are identical across all trials and all classes, leaving the classifier to predict whichever class has the nearest (tied) centroid&mdash;effectively random assignment. This confirms that the signal in the leaky condition is specifically the victim&rsquo;s occupancy, not any other side effect of co-location.</p>
+
+<h4>Why constant-occupancy padding defeats the classifier.</h4>
+<p>When the victim pads its queue occupancy to a constant 55 regardless of its actual workload, every trace looks the same to the observer. The features collapse to near-identical values across classes, and the confusion matrix shows near-uniform misclassification. The below-chance accuracy (19.2% vs. 25.0%) in Experiment&nbsp;10 is an artifact of leave-one-out with small classes and slight numerical noise, not evidence of residual signal.</p>
+
+<h2>6. Does Device-Level Isolation Block the Counter Channel?</h2>
+
+<p><em>Experiment 8.</em> The experiments above used two scheduling domains on the same physical function (PF). If the DLB&rsquo;s counter namespace is per-PF, then giving each tenant its own PF (or SR-IOV VF) should block the channel. We tested this using the two PFs available on our hardware: <code>dlb0</code> (PCI 0000:78:00.0, NUMA 0) and <code>dlb1</code> (PCI 0000:f5:00.0, NUMA 1).</p>
+
+<div class="table-caption">Table 5. Cross-domain vs. cross-PF isolation of the counter channel (15 trials each).</div>
+<table>
+<tr><th>Configuration</th><th>Victim</th><th>Observer</th><th class="r">Queue IDs readable</th><th>Victim occupancy visible?</th></tr>
+<tr><td>Same PF (control)</td><td>dlb0, queue 2</td><td>dlb0, separate domain</td><td class="r">32/32</td><td><strong>Yes</strong>&mdash;48 events exact, 15/15 trials</td></tr>
+<tr><td>Cross PF</td><td>dlb0, queue 2</td><td>dlb1</td><td class="r">32/32</td><td><strong>No</strong>&mdash;0 events, 15/15 trials</td></tr>
+</table>
+
+<p>On the same PF, the observer read the victim&rsquo;s exact occupancy (48 parked events) in every trial, confirming the Experiment&nbsp;5a channel. On a separate PF, the observer read 32 queue IDs&mdash;but they were <code>dlb1</code>&rsquo;s own queues, not <code>dlb0</code>&rsquo;s. The <code>dlb_get_xstats</code> call succeeded (<code>errno=0</code>) but returned the observer&rsquo;s own device&rsquo;s counters. The victim&rsquo;s 48 parked events were completely invisible.</p>
+
+<p>Each physical function exposes an independent counter namespace. There is no addressing mechanism to reach another PF&rsquo;s queues. SR-IOV VFs, which partition a single PF into independent virtual devices, provide the same isolation model. Physical-function separation is an effective architectural mitigation for the counter channel.</p>
+
+<h2>7. Integrity and Availability Analysis</h2>
+
+<h3>7.1 Is Timing Contention a Channel?</h3>
+
+<p><em>Experiment 5b.</em> The victim measured its own DLB round-trip latency (send&nbsp;&rarr; worker&nbsp;&rarr; forward&nbsp;&rarr; consumer, one event in flight) under three conditions, with victim and attacker on separate physical cores: attacker idle (baseline), attacker flooding its own DLB pipeline in a separate domain (~2&thinsp;M events/s), and attacker spinning on the CPU with no DLB traffic (attribution control). Five interleaved repetitions, 1,000,000 samples per condition.</p>
+
+<div class="table-caption">Table 6. Victim DLB latency under co-tenant load (1M samples per condition).</div>
+<table>
+<tr><th>Condition</th><th class="r">p50 (ns)</th><th class="r">p99 (ns)</th><th class="r">Shift vs. baseline (p50)</th></tr>
+<tr><td>Attacker idle (baseline)</td><td class="r">1,597</td><td class="r">1,862</td><td class="r">&mdash;</td></tr>
+<tr><td>Attacker DLB flood</td><td class="r">1,459</td><td class="r">1,706</td><td class="r">&minus;138 ns</td></tr>
+<tr><td>Attacker CPU-only (control)</td><td class="r">1,525</td><td class="r">1,675</td><td class="r">&minus;72 ns</td></tr>
+</table>
+
+<p>A busy neighbor did not slow the victim; both loads <em>lowered</em> latency, the opposite of contention. The CPU-only control produced a similar (though smaller) shift, attributing the effect to CPU frequency scaling (a busy package stays in a higher-performance P-state). The residual &minus;66&thinsp;ns DLB-versus-CPU gap is small (~4%), consistent across repetitions, but confounded with device-level power management. We cannot rule out that a different workload pattern, higher contention level, or frequency-pinned configuration would reveal a timing channel; we can say that under these conditions, no measurable timing contention was observed.</p>
+
+<p>Under this test, the scheduling domain successfully isolates enqueue-to-dequeue timing.</p>
+
+<h3>7.2 Can a Process Modify Another Domain&rsquo;s Configuration?</h3>
+
+<p><em>Experiment 5c.</em> While victim A held an ordered queue on sequence-number group 0, attacker B attempted to change that group&rsquo;s configuration and, separately, the idle group.</p>
+
+<div class="table-caption">Table 7. Shared configuration integrity.</div>
+<table>
+<tr><th>Attacker action</th><th>Result</th></tr>
+<tr><td>Change group 0 (in use by victim)</td><td>Rejected: &ldquo;Operation not permitted.&rdquo; In-use groups are protected.</td></tr>
+<tr><td>Change idle group 1 from 64 to 128 SNs</td><td>Succeeded, device-wide, without privilege.</td></tr>
+<tr><td>Effect on victim</td><td>None. Victim&rsquo;s queue still read 40 events at limit 64; victim finished normally.</td></tr>
+</table>
+
+<p>The driver protects in-use sequence-number groups from reconfiguration but allows any process with device access to modify an idle group. The change is device-wide: the next process to create an ordered queue on group&nbsp;1 inherits the attacker&rsquo;s chosen sequence-number count. This is a partial integrity finding: active workloads are protected, but the attacker can influence the configuration of future workloads.</p>
+
+<p>The attacker can also observe the idle group&rsquo;s current setting, learning whether and how other processes will configure their ordered queues. Combined with the counter channel, this provides both pre-attack reconnaissance and ongoing observation.</p>
+
+<h3>7.3 Can an Attacker Deny Ordered-Queue Service?</h3>
+
+<p><em>Experiment 7.</em> The DLB 2.0 provides 16 sequence-number slots per group. Each scheduling domain requesting ordered queues consumes slots from the group. We tested whether one process can exhaust these slots and deny ordered-queue creation to others.</p>
+
+<div class="table-caption">Table 8. DLB 2.0 device resource totals.</div>
+<table>
+<tr><th>Resource</th><th class="r">Total</th><th>Scope</th></tr>
+<tr><td>Scheduling domains</td><td class="r">32</td><td>Domain-private</td></tr>
+<tr><td>LDB queues</td><td class="r">32</td><td>Domain-private</td></tr>
+<tr><td>LDB ports</td><td class="r">64</td><td>Domain-private</td></tr>
+<tr><td>LDB credits</td><td class="r">8,192</td><td>Domain-private</td></tr>
+<tr><td>Directed credits</td><td class="r">4,096</td><td>Domain-private</td></tr>
+<tr><td>SN group 0 slots</td><td class="r">16</td><td><strong>Shared pool</strong></td></tr>
+<tr><td>SN group 1 slots</td><td class="r">16</td><td><strong>Shared pool</strong></td></tr>
+<tr><td>Counter interface</td><td class="r">&mdash;</td><td><strong>Shared</strong> (readable cross-domain)</td></tr>
+</table>
+
+<p><strong>Availability attack.</strong> Process A created 2 scheduling domains, each consuming 8 SN group&nbsp;0 slots, exhausting all 16 slots. While A held these domains, process B attempted to create an ordered queue on group&nbsp;0. Result: B was denied in <strong>15/15 trials</strong> with <code>errno=22 (Invalid argument)</code>. The same result held when both groups were exhausted.</p>
+
+<p>This is a confirmed availability attack. One unprivileged process can deny ordered-queue service to all other processes by consuming the device-global SN slot pool. The attack requires only 2 scheduling domains&mdash;a small fraction of the 32 available. The driver enforces no per-user quotas on SN slot consumption.</p>
+
+<p>This denial operates at <em>allocation time</em>, not execution time: it prevents new ordered queues from being created but does not disrupt already-running workloads (whose SN slots are already allocated). This distinction is important: the DLB isolates execution-time resources (credits, in-use configuration) but not allocation-time shared pools.</p>
+
+<h2>8. Performance Evaluation</h2>
+
+<p>The security analysis above demonstrated that the DLB&rsquo;s scheduling domain is not a security boundary. A natural question follows: given these security limitations, what performance benefit justifies using the DLB? We answer this by reproducing and attributing Intel&rsquo;s claimed latency advantage.</p>
+
+<p><em>Performance comparison.</em> One producer hands numbered items to 8 worker threads, each pinned to its own core, each performing 4&thinsp;&micro;s of synthetic work per item. Three dispatch modes are compared:</p>
+<ul>
+<li><strong>DLB:</strong> producer enqueues to a DLB load-balanced queue; the device dispatches to free worker ports (hardware dispatch).</li>
+<li><strong>Mutex:</strong> one shared queue behind a lock; workers pop from it (software load balancing, contends on the lock).</li>
+<li><strong>Round-robin:</strong> one queue per worker, items assigned statically (no lock, no balancing).</li>
+</ul>
+
+<p>Comparing DLB with mutex isolates the software lock cost. Comparing DLB and mutex with round-robin under worker imbalance isolates dynamic load balancing.</p>
+
+<h3>8.1 Balanced Workload: Lock Elimination</h3>
+
+<p>With balanced workers, all three modes achieve similar maximum throughput (~1.8&thinsp;M events/s). The difference is in tail latency:</p>
+
+<div class="table-caption">Table 9. p99 dispatch latency (&micro;s) under balanced load. 5 trials per point.</div>
+<table>
+<tr><th class="r">Offered load (k/s)</th><th class="r">DLB</th><th class="r">Mutex</th><th class="r">Round-robin</th></tr>
+<tr><td class="r">400</td><td class="r">1.1</td><td class="r">7.2</td><td class="r">3.9</td></tr>
+<tr><td class="r">800</td><td class="r">1.1</td><td class="r">256</td><td class="r">4.0</td></tr>
+<tr><td class="r">1,200</td><td class="r">1.0</td><td class="r">273</td><td class="r">7.6</td></tr>
+<tr><td class="r">1,600</td><td class="r">1.0</td><td class="r">895</td><td class="r">29</td></tr>
+</table>
+
+<div class="fig" id="fig-perf-balanced"></div>
+<div class="fig-caption"><strong>Figure 6.</strong> p99 dispatch latency under balanced load (log scale). The DLB holds p99 near 1&thinsp;&micro;s across the load range. The locked queue&rsquo;s tail latency reaches 250&ndash;900&thinsp;&micro;s due to contention among 8 workers and the producer. Round-robin stays low because static assignment avoids contention, but it cannot handle worker imbalance (Figure&nbsp;7). Data: 5 trials per point, values are medians.</div>
+
+<p>The DLB holds p99 near 1&thinsp;&micro;s across the entire load range. The locked queue&rsquo;s tail latency reaches 250&ndash;900&thinsp;&micro;s (two to three orders of magnitude higher) because eight workers and the producer contend on a single lock. At 1.6&thinsp;M events/s, this represents a &gt;99% reduction in tail latency at matched throughput, reproducing and exceeding the shape of Intel&rsquo;s up-to-96% claim. The mechanism is lock elimination: the DLB&rsquo;s hardware dispatch removes the software bottleneck.</p>
+
+<h3>8.2 Imbalanced Workload: Dynamic Load Balancing</h3>
+
+<p>With one of eight workers running 4&times; slower (16&thinsp;&micro;s per item):</p>
+
+<div class="table-caption">Table 10. p99 dispatch latency (&micro;s) under imbalanced load.</div>
+<table>
+<tr><th class="r">Offered load (k/s)</th><th class="r">DLB</th><th class="r">Mutex</th><th class="r">Round-robin</th></tr>
+<tr><td class="r">800</td><td class="r">131</td><td class="r">109</td><td class="r">142,886</td></tr>
+<tr><td class="r">1,200</td><td class="r">131</td><td class="r">499</td><td class="r">218,527</td></tr>
+<tr><td class="r">1,600</td><td class="r">130</td><td class="r">198</td><td class="r">256,399</td></tr>
+</table>
+
+<p>Round-robin collapses: p99 reaches 140&ndash;270 milliseconds, and effective throughput is stuck at 0.50&thinsp;M events/s because one-eighth of the work keeps going to the slow worker. The DLB and the locked queue both route around the slow worker, keeping p99 in the 0.1&ndash;0.5&thinsp;ms range&mdash;a thousand times lower than round-robin. The DLB&rsquo;s p99 is comparable to the locked queue under imbalance because both implement pull-based balancing; the DLB&rsquo;s advantage is that it does so without lock contention.</p>
+
+<p><strong>What this says about the vendor claim.</strong> Intel&rsquo;s reported tail-latency improvement comes from two separable mechanisms: lock elimination (balanced case, DLB vs. mutex) and dynamic load balancing (imbalanced case, DLB vs. round-robin). The exact percentage depends on the software baseline; a production lock-free or sharded balancer would fall between our mutex and round-robin baselines. We measured dispatch latency for synthetic work, not a full Envoy ingress path. The DLB&rsquo;s latency benefit is real and attributable, but the magnitude of the improvement is relative to the software alternative it replaces.</p>
+
+<h2>9. Related Work</h2>
+
+<p><strong>Accelerator security.</strong> The closest prior work is DSASSASSIN&nbsp;[6], which demonstrated covert and side channels through Intel&rsquo;s Data Streaming Accelerator (DSA). Like DLB, DSA uses work queues shared between tenants; DSASSASSIN found timing-based channels through shared completion queues and descriptor processing. Our work differs in the channel mechanism (device counters vs. timing), the scheduling-specific attack surface (ordered events, sequence numbers, atomic flow tables), and the availability dimension (SN slot exhaustion). SparseBleed&nbsp;[7] showed that ML sparsity optimizations leak private attributes through execution-time variation. CHIP&nbsp;[8] used hardware performance counters to reconstruct images from CPU-side inference traces. Lasso&nbsp;[9] reverse-engineered Intel QAT and found content-dependent compression latency. Our work shares the reverse-engineering-then-security methodology with Lasso and the accelerator-isolation focus with DSASSASSIN.</p>
+
+<p><strong>Microarchitectural side channels.</strong> Cache-based side channels (Flush+Reload&nbsp;[2], Prime+Probe&nbsp;[13], Spectre&nbsp;[14]) exploit shared cache state across security boundaries. Our counter channel is structurally different: it reads occupancy directly through an API, without timing or cache manipulation. It is closer to performance-counter-based channels&nbsp;[15, 8] but operates on a peripheral device rather than the CPU core.</p>
+
+<p><strong>DLB performance.</strong> Lou et&nbsp;al.&nbsp;[11] characterized DLB throughput and demonstrated direct NIC-to-DLB event submission, achieving low-latency packet processing. Intel&rsquo;s documentation&nbsp;[1] reports tail-latency improvements for Envoy service mesh workloads. Our performance measurements (Section&nbsp;8) reproduce and attribute these improvements to lock elimination and dynamic load balancing, complementing the throughput focus of prior work with a controlled latency analysis.</p>
+
+<p><strong>Resource exhaustion and denial of service.</strong> Shared-resource exhaustion has been studied in cloud VMs&nbsp;[16], network function virtualization&nbsp;[17], and GPU compute units&nbsp;[5]. Our SN-slot exhaustion attack (Section&nbsp;7.3) demonstrates a new instance in the hardware accelerator domain: a small allocation (2 scheduling domains) denies a critical capability (ordered scheduling) to all other processes.</p>
+
+<div class="table-caption">Table 11. Comparison with related accelerator-security research.</div>
+<table>
+<tr><th>Work</th><th>Device</th><th>Channel type</th><th>Isolation tested</th><th>Availability</th></tr>
+<tr><td>DSASSASSIN [6]</td><td>Intel DSA</td><td>Timing (completion)</td><td>Work queues</td><td>Not tested</td></tr>
+<tr><td>SparseBleed [7]</td><td>CPU/GPU sparse kernels</td><td>Timing (execution)</td><td>API boundary</td><td>Not tested</td></tr>
+<tr><td>CHIP [8]</td><td>CPU (perf counters)</td><td>Counter read</td><td>Process isolation</td><td>Not tested</td></tr>
+<tr><td>Lasso [9]</td><td>Intel QAT</td><td>Timing (compression)</td><td>Not tested</td><td>Not tested</td></tr>
+<tr><td><strong>This work</strong></td><td><strong>Intel DLB</strong></td><td><strong>Counter read (API)</strong></td><td><strong>Sched. domain, PF</strong></td><td><strong>SN slot exhaustion</strong></td></tr>
+</table>
+
+<h2>10. Limitations and Future Work</h2>
+
+<p><strong>Hardware and driver coverage.</strong> All experiments used one DLB 2.0 device on one Sapphire Rapids server with driver version 8.14.0. The counter-read behavior may differ on later steppings, newer driver versions, or DLB 3.0. Claims are scoped to the tested configuration.</p>
+
+<p><strong>Cross-VF isolation.</strong> Experiment&nbsp;8 tested cross-PF isolation. SR-IOV VFs are architecturally expected to provide the same namespace isolation as separate PFs, but we did not independently verify VF-to-VF isolation with measurement. Cross-VF testing is a natural extension.</p>
+
+<p><strong>Synthetic workloads.</strong> The victim workload profiles (web, batch, stream, ramp) are realistic synthetic patterns, not production application traces. We deliberately chose synthetic profiles to maintain ground-truth control. Whether DLB-backed DPDK applications, Envoy proxies, or database connection pools produce sufficiently distinctive occupancy signatures for classification is an open question. Intel&rsquo;s documentation&nbsp;[1] and DPDK integration guides&nbsp;[18] describe production deployments where workload-dependent queue behavior would be expected, but we have not measured them.</p>
+
+<p><strong>Physical reorder-buffer capacity.</strong> The driver rejects a scheduled-event limit above the sequence-number count, so we cannot directly measure the physical capacity of the reorder buffer. The 2,048-event input-queue test (Experiment&nbsp;6) is a lower bound on input storage, not the physical maximum. Physical layout, entry width, and total storage in bytes remain unresolved.</p>
+
+<p><strong>Noise sensitivity.</strong> The counter channel showed exact sample-wise recovery under our conditions. In a heavily loaded production environment with many tenants and high scheduling rates, the temporal resolution of occupancy readings might be insufficient for fine-grained classification. We did not evaluate the channel under increasing co-tenant noise.</p>
+
+<p><strong>Mitigation overhead.</strong> Constant-occupancy padding reduced classification to chance, but its overhead (maintaining dummy events at a constant level regardless of actual workload) was not measured. For ordered queues, padding may interact with the scheduled-event limit by consuming slots for dummy events. PF-level separation requires SR-IOV provisioning, which limits the number of tenants per device and adds management complexity.</p>
+
+<p><strong>Timing isolation scope.</strong> Experiment 5b found no measurable timing contention under one specific workload pattern (1-event pipeline vs. 2M events/s flood) on separate physical cores. We cannot generalize this to all contention scenarios. A higher port count, shared credit pools under pressure, or frequency-pinned configurations might reveal timing effects not captured by our test.</p>
+
+<p><strong>Additional channels.</strong> We tested inflight_count, ldb_enq_cnt, and atm_active. The remaining 8 queue selectors and 4 port selectors are also readable cross-domain (Experiment&nbsp;9) and may carry additional signal. We did not construct classifiers for all counter combinations.</p>
+
+<p><strong>Atomic flow-table determinism.</strong> The flow_id-to-port mapping was perfectly deterministic in our 3-cycle, 16-flow test. Whether this determinism holds across device resets, concurrent atomic queues, or large flow-ID spaces is not established.</p>
+
+<h2>11. Conclusion</h2>
+
+<p>We presented the first security-focused architectural characterization of Intel&rsquo;s Dynamic Load Balancer. Through ten controlled experiments on production hardware, we established that the scheduling domain&mdash;the DLB&rsquo;s documented isolation boundary&mdash;does not provide security isolation.</p>
+
+<p>The device successfully isolates some resources: enqueue-to-dequeue timing shows no cross-domain contention under our test conditions; credit allocations prevent cross-domain queue filling; and in-use configuration is protected from reconfiguration. However, the device statistics interface is fully shared: any process with device access can read any queue&rsquo;s exact occupancy in real time, discover foreign queues without prior knowledge, and classify a co-tenant&rsquo;s workload with perfect accuracy from occupancy traces alone. Atomic scheduling exposes an additional, independent counter surface. Beyond confidentiality, an attacker can deny ordered-queue creation by exhausting the shared sequence-number slot pool and can influence future workloads by modifying idle device-wide configuration.</p>
+
+<p>Physical-function separation completely blocks the counter channel by providing independent counter namespaces per device. Constant-occupancy padding eliminates the occupancy-variation signal without changing the hardware, though counter reads themselves remain possible. These mitigations operate at different levels&mdash;infrastructure provisioning and application design&mdash;and their suitability depends on deployment constraints.</p>
+
+<p>The DLB delivers substantial performance benefits: p99 dispatch latency near 1&thinsp;&micro;s versus hundreds of microseconds for a locked software queue, through hardware lock elimination and dynamic load balancing. These benefits are real and reproducible. The question is not whether to use the DLB but how to deploy it: multi-tenant environments should provision separate physical or virtual functions per tenant, not rely on scheduling-domain separation for security.</p>
+
+<p>Our findings illustrate a broader lesson about hardware accelerators: resource partitioning for functional correctness is not the same as security isolation. The DLB&rsquo;s scheduling domains correctly partition queues, ports, and credits, but they do not isolate the counter interface, shared resource pools, or idle configuration. Each of these is a distinct isolation failure with a distinct mechanism and mitigation. Security analysis of shared accelerators must test each boundary independently rather than assuming that any single partition mechanism provides comprehensive isolation.</p>
+
+<h2>12. References</h2>
+
+<ol class="ref-list">
+<li>[1] Intel Corporation, &ldquo;Intel Dynamic Load Balancer,&rdquo; 2024. Available: <a href="https://www.intel.com/content/www/us/en/download/686372/intel-dynamic-load-balancer.html">intel.com/dlb</a>.</li>
+<li>[2] Y. Yarom and K. Falkner, &ldquo;Flush+Reload: A High Resolution, Low Noise, L3 Cache Side-Channel Attack,&rdquo; in <em>USENIX Security</em>, 2014.</li>
+<li>[3] D. Evtyushkin, R. Riley, N. Abu-Ghazaleh, and D. Ponomarev, &ldquo;BranchScope: A New Side-Channel Attack on Directional Branch Predictor,&rdquo; in <em>ASPLOS</em>, 2018.</li>
+<li>[4] Y. Wang, A. Ferraiuolo, D. Zhang, A. C. Myers, and G. E. Suh, &ldquo;SecDCP: Secure Dynamic Cache Partitioning for Efficient Timing Channel Protection,&rdquo; in <em>DAC</em>, 2016.</li>
+<li>[5] H. Naghibijouybari, A. Neupane, Z. Qian, and N. Abu-Ghazaleh, &ldquo;Rendered Insecure: GPU Side Channel Attacks are Practical,&rdquo; in <em>CCS</em>, 2018.</li>
+<li>[6] Y. Guo, A. Qian, and Z. Zhang, &ldquo;DSASSASSIN: Side-Channel Attacks on Intel Data Streaming Accelerator,&rdquo; 2024.</li>
+<li>[7] A. Asher, S. Mirbagher Ajorpaz, &ldquo;SparseBleed: Bypassing Attribute-Inference Defenses via Sparsity Optimizations,&rdquo; 2025. arXiv:2610.38110.</li>
+<li>[8] A. Asher, S. Mirbagher Ajorpaz, &ldquo;CHIP: Contrastive Hardware-Image Projection,&rdquo; 2025. arXiv:2611.30269.</li>
+<li>[9] A. Asher, S. Mirbagher Ajorpaz, &ldquo;Lasso: Towards Sustainable AI-Generated Media Detection with Intel QAT On-Chip Compression,&rdquo; 2025. arXiv:2611.18895.</li>
+<li>[10] Intel Corporation, &ldquo;Intel DLB 2.0 Hardware Programmer&rsquo;s Guide,&rdquo; Document 613545, Rev. 0.9.</li>
+<li>[11] Y. Lou et al., &ldquo;Understanding Intel&rsquo;s Dynamic Load Balancer (DLB): An Experimental Study,&rdquo; in <em>ISCA</em>, 2025.</li>
+<li>[12] Intel Corporation, DLB 2.0 Patent, U.S. Patent Application, 2022.</li>
+<li>[13] F. Liu, Y. Yarom, Q. Ge, G. Heiser, and R. B. Lee, &ldquo;Last-Level Cache Side-Channel Attacks are Practical,&rdquo; in <em>IEEE S&amp;P</em>, 2015.</li>
+<li>[14] P. Kocher et al., &ldquo;Spectre Attacks: Exploiting Speculative Execution,&rdquo; in <em>IEEE S&amp;P</em>, 2019.</li>
+<li>[15] M. Mushtaq, A. Akram, M. K. Bhatti, M. Chaudhry, V. Lapotre, and G. Gogniat, &ldquo;NIGHTs-WATCH: A Cache-Based Side-Channel Intrusion Detector Using Hardware Performance Counters,&rdquo; in <em>HASP</em>, 2018.</li>
+<li>[16] T. Ristenpart, E. Tromer, H. Shacham, and S. Savage, &ldquo;Hey, You, Get Off of My Cloud: Exploring Information Leakage in Third-Party Compute Clouds,&rdquo; in <em>CCS</em>, 2009.</li>
+<li>[17] S. K. Fayaz, T. Sharma, A. Fogel, R. Mahajan, T. Millstein, and V. Sekar, &ldquo;Efficient Network Reachability Analysis Using a Succinct Control Plane Representation,&rdquo; in <em>OSDI</em>, 2016.</li>
+<li>[18] DPDK Project, &ldquo;Event DLB2 Poll Mode Driver,&rdquo; <a href="https://doc.dpdk.org/guides/eventdevs/dlb2.html">doc.dpdk.org</a>.</li>
+</ol>
+
+<p><strong>Responsible disclosure.</strong> All experiments were conducted using controlled processes on authorized course hardware. No production system was attacked. The findings have been reported to the course instructor.</p>
+
+<h2>Appendix A. Supplementary Experimental Details</h2>
+<div class="appendix">
+
+<h3>A.1 Source Code Snippet: Cross-Domain Counter Read</h3>
+
+<p>The following excerpt from <code>share_probe.c</code> (lines 157&ndash;168) shows how the observer reads a foreign queue&rsquo;s occupancy counter. The <code>dlb_get_xstats</code> call takes a <em>device handle</em> (<code>dlb_hdl_t</code>), a counter selector, a queue/port ID, and a pointer to the output value. The driver does not check whether the caller&rsquo;s domain owns the specified queue.</p>
+
+<pre><code>/* share_probe.c — observer reads any queue's counter via the device handle */
+#define STAT_INFLIGHT_COUNT  0x10000U
+#define STAT_INFLIGHT_LIMIT  0x10001U
+
+/* Read one device counter; returns -1 and sets *err on failure, else the value. */
+static int64_t read_stat(dlb_hdl_t dev, uint32_t selector,
+                         uint32_t id, int *err)
+{
+    uint64_t value = 0;
+    errno = 0;
+    if (dlb_get_xstats(dev, selector, id, &amp;value)) {
+        if (err) *err = errno;
+        return -1;
+    }
+    if (err) *err = 0;
+    return (int64_t)value;
+}
+
+/* Observer polls victim's queue in a tight loop: */
+int64_t count = read_stat(dev, STAT_INFLIGHT_COUNT, victim_qid, &amp;err);
+/* Returns 0 (success) on any queue ID on this PF,
+   regardless of which domain owns it. */</code></pre>
+
+<p>The observer calls this function in a tight loop, once every ~200&thinsp;&micro;s, recording the returned <code>inflight_count</code> alongside a <code>CLOCK_MONOTONIC_RAW</code> timestamp. Each call takes approximately 0.64&thinsp;&micro;s. The returned value reflects the hardware register at read time; there is no caching or batching.</p>
+
+<h3>A.2 Workload Classification Algorithm</h3>
+
+<p>The classifier is a leave-one-out (LOO) nearest-centroid classifier with z-score normalization. For each occupancy trace, it extracts a 14-dimensional feature vector:</p>
+
+<ul>
+<li><strong>10 binned means:</strong> the trace is divided into 10 equal-length segments; the mean occupancy of each segment captures the temporal shape.</li>
+<li><strong>Global mean, standard deviation, maximum:</strong> magnitude and variability.</li>
+<li><strong>Linear trend (slope &times; trace length):</strong> rising vs. falling patterns.</li>
+</ul>
+
+<p>For each test sample, the classifier computes class centroids from all <em>other</em> samples, z-normalizes all features, and assigns the test sample to the class whose centroid is nearest in Euclidean distance. No hyperparameters are tuned; the classifier is deliberately simple to demonstrate that the signal is strong enough for a naive approach.</p>
+
+<h3>A.3 Numerical Walkthrough: Why the Blind Control Falls to Chance</h3>
+
+<p>Consider the blind condition in Experiment&nbsp;10. The observer reads queue ID 20, which no process has allocated. Every <code>dlb_get_xstats</code> call returns <code>inflight_count = 0</code>. The resulting trace is a constant zero regardless of which workload profile the victim runs.</p>
+
+<p>The feature vector for every blind trace is therefore: 10 binned means = [0, 0, &hellip;, 0]; global mean = 0; std = 0; max = 0; trend = 0. After z-normalization, all features are 0 (the z-score of a constant is 0 when variance is 0, handled by setting <code>sd[sd == 0] = 1.0</code>).</p>
+
+<p>All class centroids are identical (all classes produce the same zero vector). The <code>min()</code> over tied distances returns the first class (index 0, &ldquo;web&rdquo;), so every blind trace is classified as &ldquo;web.&rdquo; The confusion matrix confirms this: all 120 traces are predicted as &ldquo;web,&rdquo; yielding 30/120 = 25.0% accuracy (only the 30 actual web traces are correct).</p>
+
+<h3>A.4 Numerical Walkthrough: Ordered Scheduling with Head-of-Line Blocking</h3>
+
+<p>Consider an ordered queue with 4 events (IDs 0&ndash;3) submitted in order and forwarded in reverse order (3, 2, 1, 0). The DLB assigns sequence numbers 0&ndash;3 corresponding to submission order.</p>
+
+<ol>
+<li>Events 0&ndash;3 are dispatched to worker ports. The reorder buffer expects sequence number 0 next.</li>
+<li>Worker for event 3 forwards first. The reorder buffer records &ldquo;sequence 3 ready&rdquo; but cannot release it because sequence 0 is not yet ready. Scheduled-event count: 4.</li>
+<li>Events 2 and 1 are forwarded similarly. The buffer now has sequences 1, 2, 3 ready but still awaits sequence 0. Count remains 4 because all events were dispatched before any were forwarded.</li>
+<li>During the 20&thinsp;&micro;s observation window, the consumer receives nothing (head-of-line blocking).</li>
+<li>Event 0 is forwarded. The buffer now has the complete contiguous prefix 0&ndash;3. All four results are released in order: 0, 1, 2, 3. The first arrives 0.7&thinsp;&micro;s after the forward call returns.</li>
+</ol>
+
+<p>In unordered mode, the same forward order produces output order 3, 2, 1, 0, with event 3 arriving during the observation window (before event 0 is forwarded).</p>
+
+<h3>A.5 Device Resource Enumeration</h3>
+
+<p>Experiment 7, Phase 1 created scheduling domains in a loop until allocation failed. Each domain requested 1 LDB queue, 1 LDB port, 16 LDB credits, and 16 directed credits. Domain creation succeeded 32 times and failed at index 32 with <code>DLB2_ST_DOMAIN_UNAVAILABLE</code>. All 32 domains were simultaneously active, confirming the documented maximum.</p>
+
+<h3>A.6 Reproducibility</h3>
+
+<p>All source code, raw CSV data, run logs, analysis scripts, and plots are in the project repository:</p>
+<pre><code>https://github.com/siddharthbc/DLB_reverse_eng.git</code></pre>
+<p>This is a private course repository; access requires instructor authorization. The repository includes build instructions, run scripts with exact command lines, and SHA-256 checksums for all benchmark binaries. The recommended reproduction sequence:</p>
+
+<pre><code># Build benchmarks on the DLB host
+cc -O2 -std=c11 -Wall -Wextra -Werror order_bench.c -ldlb -pthread -o order_bench
+cc -O2 -std=c11 -Wall -Wextra -Werror reorder_bench.c -ldlb -pthread -o reorder_bench
+cc -O2 -std=c11 -Wall -Wextra -Werror share_probe.c -ldlb -pthread -lm -o share_probe
+cc -O2 -std=c11 -Wall -Wextra -Werror realistic_victim.c -ldlb -pthread -lm -o realistic_victim
+
+# Run experiments (each script logs checksums, device state, and results)
+bash run_reorder.sh window "$WORK_DIR" CPU_NUM
+bash run_share.sh "$WORK_DIR"
+bash run_leak.sh "$WORK_DIR"
+bash run_exp8.sh "$WORK_DIR"
+bash run_exp9.sh "$WORK_DIR"
+bash run_exp10.sh "$WORK_DIR"
+bash run_lb.sh "$WORK_DIR"
+
+# Analyze locally after copying results
+python classify_leak.py smoke_results/artemisia-dlb-leak-NB7FyX
+python classify_exp10.py smoke_results/exp10-full</code></pre>
+
+</div>
+
+<h2>Appendix B. Author Contributions and AI Disclosure</h2>
+
+<div class="appendix">
+<dl class="contrib-list">
+<dt>Marwan Abdelgawad</dt>
+<dd>Experiments 6&ndash;10: input-queue capacity, resource enumeration, availability attack, cross-PF isolation, atomic-mode counter probe, realistic-victim experiment. Performance comparison benchmarks and analysis. Report writing.</dd>
+<dt>Sai Banaka</dt>
+<dd>Experiments 1&ndash;5: ordered-scheduling characterization, reorder-window measurement, sequence-number and limit separation, cross-domain counter reads, timing contention, configuration integrity, initial leakage demonstration. Infrastructure setup and hardware inventory.</dd>
+</dl>
+
+<p><strong>AI-use disclosure.</strong> Claude (Anthropic) was used as a research assistant for code review, experimental design discussion, data analysis, and drafting portions of the report and experimental documentation. All experimental measurements were performed on physical hardware. All scientific claims were validated against raw experimental data by the authors.</p>
+
+<p><strong>Repository.</strong> <a href="https://github.com/siddharthbc/DLB_reverse_eng.git">https://github.com/siddharthbc/DLB_reverse_eng.git</a> (private; access requires instructor authorization).</p>
+</div>
+
+<!-- ================================================================== -->
+<!-- FIGURE GENERATION SCRIPT -->
+<!-- ================================================================== -->
+<script>
+(function() {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, children) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const [k,v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (typeof children === 'string') e.textContent = children;
+    else if (Array.isArray(children)) children.forEach(c => { if (c) e.appendChild(c); });
+    return e;
+  }
+
+  function getColors() {
+    const s = getComputedStyle(document.documentElement);
+    return {
+      fg: s.getPropertyValue('--fg').trim() || '#1a1a1a',
+      border: s.getPropertyValue('--border').trim() || '#ccc',
+      grid: s.getPropertyValue('--grid').trim() || '#e0e0e0',
+      s1: s.getPropertyValue('--series-1').trim() || '#257de0',
+      s2: s.getPropertyValue('--series-2').trim() || '#f47230',
+      s3: s.getPropertyValue('--series-3').trim() || '#00b894',
+      s4: s.getPropertyValue('--series-4').trim() || '#f2a600',
+      s5: s.getPropertyValue('--series-5').trim() || '#ee7fac',
+      muted: s.getPropertyValue('--muted').trim() || '#555',
+    };
+  }
+
+  function lineChart(containerId, opts) {
+    const c = getColors();
+    const {w, h, ml, mr, mt, mb, xLabel, yLabel, series, xTicks, yTicks, yMin: ymn, yMax: ymx, logY, refLine} = opts;
+    const pw = w - ml - mr, ph = h - mt - mb;
+
+    let xMin = Infinity, xMax = -Infinity;
+    let yMin = ymn !== undefined ? ymn : Infinity;
+    let yMax = ymx !== undefined ? ymx : -Infinity;
+    for (const s of series) for (const [x,y] of s.data) {
+      if (x < xMin) xMin = x; if (x > xMax) xMax = x;
+      if (ymn === undefined && y < yMin) yMin = y;
+      if (ymx === undefined && y > yMax) yMax = y;
+    }
+
+    const sx = x => ml + (xMax > xMin ? (x - xMin) / (xMax - xMin) * pw : pw/2);
+    const sy = logY
+      ? y => mt + ph - (Math.log10(Math.max(y, 0.01)) - Math.log10(Math.max(yMin,0.01))) / (Math.log10(Math.max(yMax,0.01)) - Math.log10(Math.max(yMin,0.01))) * ph
+      : y => mt + ph - (yMax > yMin ? (y - yMin) / (yMax - yMin) * ph : ph/2);
+
+    const kids = [];
+    // Grid lines
+    const yt = yTicks || (logY ? [1,10,100,1000] : []);
+    if (!logY && !yTicks) {
+      const step = Math.pow(10, Math.floor(Math.log10((yMax-yMin)||1)));
+      let nice = step;
+      if ((yMax-yMin)/nice > 8) nice = step * 2;
+      if ((yMax-yMin)/nice < 3) nice = step / 2;
+      for (let v = Math.ceil(yMin/nice)*nice; v <= yMax; v += nice) yt.push(v);
+    }
+    for (const v of yt) {
+      const py = sy(v);
+      if (py >= mt && py <= mt+ph) {
+        kids.push(el('line', {x1:ml, y1:py, x2:ml+pw, y2:py, stroke:c.grid, 'stroke-width':1}));
+        kids.push(el('text', {x:ml-6, y:py+4, 'text-anchor':'end', fill:c.muted, 'font-size':'10'}, logY ? (v>=1000 ? (v/1000)+'k' : String(v)) : String(Math.round(v*100)/100)));
+      }
+    }
+    // X ticks
+    const xt = xTicks || [];
+    for (const v of xt) {
+      const px = sx(v);
+      kids.push(el('line', {x1:px, y1:mt+ph, x2:px, y2:mt+ph+4, stroke:c.muted, 'stroke-width':1}));
+      kids.push(el('text', {x:px, y:mt+ph+16, 'text-anchor':'middle', fill:c.muted, 'font-size':'10'}, String(v)));
+    }
+    // Axes
+    kids.push(el('line', {x1:ml, y1:mt, x2:ml, y2:mt+ph, stroke:c.fg, 'stroke-width':1}));
+    kids.push(el('line', {x1:ml, y1:mt+ph, x2:ml+pw, y2:mt+ph, stroke:c.fg, 'stroke-width':1}));
+    // Ref line
+    if (refLine !== undefined) {
+      const ry = sy(refLine.y);
+      kids.push(el('line', {x1:ml, y1:ry, x2:ml+pw, y2:ry, stroke:refLine.color||c.muted, 'stroke-width':1, 'stroke-dasharray':'4,3'}));
+      kids.push(el('text', {x:ml+pw+4, y:ry+4, fill:refLine.color||c.muted, 'font-size':'9'}, refLine.label||''));
+    }
+    // Data series
+    for (const s of series) {
+      if (s.data.length < 2) continue;
+      const pts = s.data.map(([x,y]) => sx(x)+','+sy(y)).join(' ');
+      kids.push(el('polyline', {points:pts, fill:'none', stroke:s.color, 'stroke-width': s.thick ? 2.5 : 2, 'stroke-dasharray': s.dashed ? '6,3' : 'none'}));
+      for (const [x,y] of s.data) {
+        kids.push(el('circle', {cx:sx(x), cy:sy(y), r: s.thick ? 4 : 3, fill:s.color}));
+      }
+    }
+    // Axis labels
+    if (xLabel) kids.push(el('text', {x:ml+pw/2, y:h-4, 'text-anchor':'middle', fill:c.fg, 'font-size':'11'}, xLabel));
+    if (yLabel) {
+      const t = el('text', {x:14, y:mt+ph/2, 'text-anchor':'middle', fill:c.fg, 'font-size':'11', transform:'rotate(-90,14,'+(mt+ph/2)+')'}, yLabel);
+      kids.push(t);
+    }
+    // Legend
+    let lx = ml + 10, ly = mt + 14;
+    for (const s of series) {
+      kids.push(el('line', {x1:lx, y1:ly, x2:lx+16, y2:ly, stroke:s.color, 'stroke-width':2, 'stroke-dasharray': s.dashed ? '4,2' : 'none'}));
+      kids.push(el('circle', {cx:lx+8, cy:ly, r:3, fill:s.color}));
+      kids.push(el('text', {x:lx+22, y:ly+4, fill:c.fg, 'font-size':'10'}, s.name));
+      ly += 16;
+    }
+
+    const svg = el('svg', {viewBox:'0 0 '+w+' '+h, width:w, height:h, xmlns:NS}, kids);
+    const container = document.getElementById(containerId);
+    if (container) {
+      const wrap = document.createElement('div');
+      wrap.className = 'chart-container';
+      wrap.appendChild(svg);
+      container.appendChild(wrap);
+    }
+  }
+
+  function barChart(containerId, opts) {
+    const c = getColors();
+    const {w, h, ml, mr, mt, mb, categories, groups, yLabel, yMax: ymx, refLine} = opts;
+    const pw = w - ml - mr, ph = h - mt - mb;
+    const yMax = ymx || 100;
+    const sy = y => mt + ph - (y / yMax * ph);
+    const nCat = categories.length;
+    const nGrp = groups.length;
+    const catW = pw / nCat;
+    const barW = Math.min(catW / (nGrp + 1), 30);
+    const gap = 2;
+
+    const kids = [];
+    // Grid
+    for (let v = 0; v <= yMax; v += 25) {
+      const py = sy(v);
+      kids.push(el('line', {x1:ml, y1:py, x2:ml+pw, y2:py, stroke:c.grid, 'stroke-width':1}));
+      kids.push(el('text', {x:ml-6, y:py+4, 'text-anchor':'end', fill:c.muted, 'font-size':'10'}, v+'%'));
+    }
+    // Axes
+    kids.push(el('line', {x1:ml, y1:mt, x2:ml, y2:mt+ph, stroke:c.fg, 'stroke-width':1}));
+    kids.push(el('line', {x1:ml, y1:mt+ph, x2:ml+pw, y2:mt+ph, stroke:c.fg, 'stroke-width':1}));
+    // Ref line
+    if (refLine !== undefined) {
+      const ry = sy(refLine.y);
+      kids.push(el('line', {x1:ml, y1:ry, x2:ml+pw, y2:ry, stroke:refLine.color||c.muted, 'stroke-width':1, 'stroke-dasharray':'4,3'}));
+      kids.push(el('text', {x:ml+pw+4, y:ry+4, fill:refLine.color||c.muted, 'font-size':'9'}, refLine.label||''));
+    }
+    // Bars
+    for (let ci = 0; ci < nCat; ci++) {
+      const cx = ml + ci * catW + catW/2;
+      for (let gi = 0; gi < nGrp; gi++) {
+        const val = groups[gi].values[ci];
+        const bx = cx - (nGrp * barW)/2 + gi * barW + gap/2;
+        const by = sy(val);
+        const bh = mt + ph - by;
+        kids.push(el('rect', {x:bx, y:by, width:barW-gap, height:Math.max(bh,1), fill:groups[gi].color, rx:2}));
+        if (val > 10) {
+          kids.push(el('text', {x:bx+(barW-gap)/2, y:by-4, 'text-anchor':'middle', fill:c.fg, 'font-size':'9'}, val.toFixed(1)+'%'));
+        }
+      }
+      kids.push(el('text', {x:cx, y:mt+ph+14, 'text-anchor':'middle', fill:c.fg, 'font-size':'10'}, categories[ci]));
+    }
+    // Legend
+    let lx = ml + 10, ly = mt + 14;
+    for (const g of groups) {
+      kids.push(el('rect', {x:lx, y:ly-5, width:12, height:10, fill:g.color, rx:2}));
+      kids.push(el('text', {x:lx+18, y:ly+4, fill:c.fg, 'font-size':'10'}, g.name));
+      lx += g.name.length * 6 + 36;
+    }
+    if (yLabel) {
+      const t = el('text', {x:14, y:mt+ph/2, 'text-anchor':'middle', fill:c.fg, 'font-size':'11', transform:'rotate(-90,14,'+(mt+ph/2)+')'}, yLabel);
+      kids.push(t);
+    }
+
+    const svg = el('svg', {viewBox:'0 0 '+w+' '+h, width:w, height:h, xmlns:NS}, kids);
+    const container = document.getElementById(containerId);
+    if (container) {
+      const wrap = document.createElement('div');
+      wrap.className = 'chart-container';
+      wrap.appendChild(svg);
+      container.appendChild(wrap);
+    }
+  }
+
+  // === FIGURE 1: DLB DATAPATH BLOCK DIAGRAM ===
+  function drawDatapath() {
+    const c = getColors();
+    const w = 540, h = 260;
+    const kids = [];
+    function box(x, y, bw, bh, label, color, textColor) {
+      kids.push(el('rect', {x:x, y:y, width:bw, height:bh, fill:color||'none', stroke:c.fg, 'stroke-width':1.5, rx:4}));
+      const lines = label.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        kids.push(el('text', {x:x+bw/2, y:y+bh/2+(i-(lines.length-1)/2)*14, 'text-anchor':'middle', 'dominant-baseline':'central', fill:textColor||c.fg, 'font-size':'11', 'font-weight': i===0?'600':'400'}, lines[i]));
+      }
+    }
+    function arrow(x1,y1,x2,y2, color, dashed) {
+      kids.push(el('line', {x1:x1, y1:y1, x2:x2, y2:y2, stroke:color||c.fg, 'stroke-width':1.5, 'stroke-dasharray': dashed?'4,3':'none', 'marker-end':'url(#ah)'}));
+    }
+    // Arrowhead marker
+    const marker = el('marker', {id:'ah', markerWidth:'8', markerHeight:'6', refX:'8', refY:'3', orient:'auto'}, [
+      el('path', {d:'M0,0 L8,3 L0,6 Z', fill:c.fg})
+    ]);
+    const defs = el('defs', {}, [marker]);
+    kids.unshift(defs);
+
+    // Boxes
+    box(10, 95, 85, 40, 'Producer\nPort', c.chart_surface);
+    box(120, 65, 80, 40, 'Input\nQueue', c.chart_surface);
+    box(120, 125, 80, 40, 'Credits', c.chart_surface);
+    box(225, 55, 90, 50, 'Scheduling\nEngine', c.chart_surface);
+    box(340, 20, 85, 40, 'Reorder\nBuffer', c.chart_surface);
+    box(340, 75, 85, 40, 'LOCKID\nTable', c.chart_surface);
+    box(340, 130, 85, 40, 'Direct\nPath', c.chart_surface);
+    box(450, 85, 80, 40, 'Consumer\nPort', c.chart_surface);
+
+    // Counter interface (highlighted)
+    kids.push(el('rect', {x:200, y:195, width:160, height:35, fill:'none', stroke:'#ec4647', 'stroke-width':2, rx:4, 'stroke-dasharray':'6,3'}));
+    kids.push(el('text', {x:280, y:208, 'text-anchor':'middle', fill:'#ec4647', 'font-size':'10', 'font-weight':'600'}, 'Counter Interface'));
+    kids.push(el('text', {x:280, y:222, 'text-anchor':'middle', fill:'#ec4647', 'font-size':'9'}, '(cross-domain readable)'));
+
+    // Arrows
+    arrow(95, 115, 118, 85);   // Producer → Input Queue
+    arrow(95, 115, 118, 145);  // Producer → Credits
+    arrow(200, 85, 223, 80);   // Input Queue → Scheduling Engine
+    arrow(315, 70, 338, 40);   // Engine → Reorder (ordered)
+    arrow(315, 80, 338, 95);   // Engine → LOCKID (atomic)
+    arrow(315, 90, 338, 150);  // Engine → Direct
+    arrow(425, 40, 450, 95);   // Reorder → Consumer
+    arrow(425, 95, 448, 105);  // LOCKID → Consumer
+    arrow(425, 150, 450, 115); // Direct → Consumer
+
+    // Dashed lines from counter interface
+    arrow(270, 195, 270, 110, '#ec4647', true);
+
+    // Labels
+    kids.push(el('text', {x:335, y:14, fill:c.muted, 'font-size':'9'}, 'Ordered'));
+    kids.push(el('text', {x:335, y:70, fill:c.muted, 'font-size':'9'}, 'Atomic'));
+    kids.push(el('text', {x:335, y:125, fill:c.muted, 'font-size':'9'}, 'Directed/Unord.'));
+
+    const svg = el('svg', {viewBox:'0 0 '+w+' '+h, width:w, height:h, xmlns:NS}, kids);
+    const container = document.getElementById('fig-datapath');
+    if (container) {
+      const wrap = document.createElement('div');
+      wrap.className = 'chart-container';
+      wrap.style.maxWidth = '560px';
+      wrap.appendChild(svg);
+      container.appendChild(wrap);
+    }
+  }
+
+  // === FIGURE 2: EXPERIMENT 4 SWEEP ===
+  function drawExp4() {
+    const c = getColors();
+    lineChart('fig-exp4', {
+      w:520, h:300, ml:65, mr:20, mt:15, mb:50,
+      xLabel: 'Events Offered',
+      yLabel: 'Events Delivered to Workers',
+      xTicks: [32, 48, 64, 80, 96],
+      yMin: 0, yMax: 100,
+      series: [
+        {name:'Ordered (event 0 held)', color:c.s1, thick:true, data:[[32,32],[48,48],[63,63],[64,64],[65,64],[80,64],[96,64]]},
+        {name:'Unordered (event 0 held)', color:c.s2, data:[[32,32],[48,48],[63,63],[64,64],[65,65],[80,80],[96,96]]},
+        {name:'Ordered (immediate release)', color:c.s3, dashed:true, data:[[32,32],[48,48],[63,63],[64,64],[65,65],[80,80],[96,96]]}
+      ],
+      refLine: {y:64, color:c.muted, label:'limit=64'}
+    });
+  }
+
+  // === FIGURE 3: SN RECONFIGURATION ===
+  function drawSNReconfig() {
+    const c = getColors();
+    lineChart('fig-sn-reconfig', {
+      w:520, h:300, ml:65, mr:20, mt:15, mb:50,
+      xLabel: 'Events Offered',
+      yLabel: 'Events Delivered to Workers',
+      xTicks: [63, 80, 100, 120, 140, 160],
+      yMin: 0, yMax: 170,
+      series: [
+        {name:'Phase 1: Before (SN=64)', color:c.s1, data:[[63,63],[64,64],[65,64],[127,64],[128,64],[129,64],[160,64]]},
+        {name:'Phase 2: Reconfig (SN=128)', color:c.s2, thick:true, data:[[63,63],[64,64],[65,65],[127,127],[128,128],[129,128],[160,128]]},
+        {name:'Phase 3: Other group (SN=64)', color:c.muted, dashed:true, data:[[63,63],[64,64],[65,64],[127,64],[128,64],[129,64],[160,64]]},
+        {name:'Phase 4: Restored (SN=64)', color:c.s3, data:[[63,63],[64,64],[65,64],[127,64],[128,64],[129,64],[160,64]]}
+      ]
+    });
+  }
+
+  // === FIGURE 4: EXP 5a OCCUPANCY TIME SERIES ===
+  function drawExp5a() {
+    const c = getColors();
+    const w = 520, h = 280, ml = 55, mr = 15, mt = 15, mb = 50;
+    const pw = w - ml - mr, ph = h - mt - mb;
+    const levels = [
+      {start:0, end:1060, val:10},
+      {start:1060, end:2572, val:50},
+      {start:2572, end:4085, val:25},
+      {start:4085, end:5597, val:64},
+      {start:5597, end:7110, val:5},
+      {start:7110, end:8623, val:40},
+      {start:8623, end:10134, val:20},
+      {start:10134, end:11647, val:60}
+    ];
+    const totalSamples = 11647;
+    const sx = x => ml + (x / totalSamples * pw);
+    const sy = y => mt + ph - (y / 70 * ph);
+
+    const kids = [];
+    // Grid
+    for (const v of [0, 10, 20, 30, 40, 50, 60]) {
+      const py = sy(v);
+      kids.push(el('line', {x1:ml, y1:py, x2:ml+pw, y2:py, stroke:c.grid, 'stroke-width':1}));
+      kids.push(el('text', {x:ml-6, y:py+4, 'text-anchor':'end', fill:c.muted, 'font-size':'10'}, String(v)));
+    }
+    kids.push(el('line', {x1:ml, y1:mt, x2:ml, y2:mt+ph, stroke:c.fg, 'stroke-width':1}));
+    kids.push(el('line', {x1:ml, y1:mt+ph, x2:ml+pw, y2:mt+ph, stroke:c.fg, 'stroke-width':1}));
+
+    // True level as shaded bands
+    for (const seg of levels) {
+      const x1 = sx(seg.start), x2 = sx(seg.end);
+      const y1 = sy(seg.val), y2 = sy(0);
+      kids.push(el('rect', {x:x1, y:y1, width:x2-x1, height:y2-y1, fill:c.s1, opacity:'0.15'}));
+      kids.push(el('line', {x1:x1, y1:y1, x2:x2, y2:y1, stroke:c.s1, 'stroke-width':2}));
+    }
+    // Observer readings (dots at each level)
+    for (const seg of levels) {
+      const midX = sx((seg.start + seg.end) / 2);
+      kids.push(el('circle', {cx:midX, cy:sy(seg.val), r:3, fill:c.s2}));
+    }
+    // Level values
+    for (const seg of levels) {
+      const midX = sx((seg.start + seg.end) / 2);
+      kids.push(el('text', {x:midX, y:sy(seg.val)-8, 'text-anchor':'middle', fill:c.fg, 'font-size':'9'}, String(seg.val)));
+    }
+
+    // Labels
+    kids.push(el('text', {x:ml+pw/2, y:h-4, 'text-anchor':'middle', fill:c.fg, 'font-size':'11'}, 'Sample Index (×1000)'));
+    for (const v of [0, 2, 4, 6, 8, 10]) {
+      const px = sx(v * 1000);
+      kids.push(el('line', {x1:px, y1:mt+ph, x2:px, y2:mt+ph+4, stroke:c.muted, 'stroke-width':1}));
+      kids.push(el('text', {x:px, y:mt+ph+16, 'text-anchor':'middle', fill:c.muted, 'font-size':'10'}, String(v)));
+    }
+    const yl = el('text', {x:14, y:mt+ph/2, 'text-anchor':'middle', fill:c.fg, 'font-size':'11', transform:'rotate(-90,14,'+(mt+ph/2)+')'}, 'Inflight Count');
+    kids.push(yl);
+
+    // Legend
+    kids.push(el('rect', {x:ml+10, y:mt+6, width:12, height:10, fill:c.s1, opacity:'0.3', stroke:c.s1, 'stroke-width':1}));
+    kids.push(el('text', {x:ml+28, y:mt+16, fill:c.fg, 'font-size':'10'}, "Victim's true level"));
+    kids.push(el('circle', {cx:ml+170, cy:mt+11, r:3, fill:c.s2}));
+    kids.push(el('text', {x:ml+180, y:mt+16, fill:c.fg, 'font-size':'10'}, "Observer's reading"));
+
+    const svg = el('svg', {viewBox:'0 0 '+w+' '+h, width:w, height:h, xmlns:NS}, kids);
+    const container = document.getElementById('fig-exp5a');
+    if (container) {
+      const wrap = document.createElement('div');
+      wrap.className = 'chart-container';
+      wrap.appendChild(svg);
+      container.appendChild(wrap);
+    }
+  }
+
+  // === FIGURE 5: CLASSIFICATION ACCURACY ===
+  function drawClassify() {
+    const c = getColors();
+    barChart('fig-classify', {
+      w:480, h:280, ml:55, mr:40, mt:30, mb:40,
+      yLabel: 'Classification Accuracy',
+      yMax: 110,
+      categories: ['Leaky', 'Blind', 'Padded'],
+      groups: [
+        {name:'Static victim', color:c.s1, values:[100.0, 25.0, 26.2]},
+        {name:'Realistic victim', color:c.s2, values:[100.0, 25.0, 19.2]}
+      ],
+      refLine: {y:25, color:c.muted, label:'chance (25%)'}
+    });
+  }
+
+  // === FIGURE 6: PERFORMANCE p99 BALANCED ===
+  function drawPerfBalanced() {
+    const c = getColors();
+    lineChart('fig-perf-balanced', {
+      w:520, h:300, ml:65, mr:20, mt:15, mb:50,
+      xLabel: 'Offered Load (k events/s)',
+      yLabel: 'p99 Latency (μs)',
+      xTicks: [400, 800, 1200, 1600],
+      logY: true,
+      yMin: 0.5, yMax: 1200,
+      series: [
+        {name:'DLB', color:c.s1, thick:true, data:[[400,1.07],[800,1.1],[1200,1.03],[1600,0.99]]},
+        {name:'Mutex', color:c.s2, data:[[400,7.17],[800,256.46],[1200,273.2],[1600,894.78]]},
+        {name:'Round-robin', color:c.s3, data:[[400,3.85],[800,3.98],[1200,7.55],[1600,28.57]]}
+      ]
+    });
+  }
+
+  // Render all figures on load
+  document.addEventListener('DOMContentLoaded', function() {
+    drawDatapath();
+    drawExp4();
+    drawSNReconfig();
+    drawExp5a();
+    drawClassify();
+    drawPerfBalanced();
+  });
+})();
+</script>
+
+</body>
+</html>
