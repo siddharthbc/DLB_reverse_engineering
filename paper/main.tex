@@ -75,12 +75,12 @@ This section describes the DLB~2.0 architecture in sufficient detail for the rea
 
 The DLB operates on \emph{events}: 16-byte descriptors that a producer thread writes to the device through a memory-mapped producer port. Each event carries a queue ID, a scheduling type, an optional flow ID, and an application-defined payload. The device places incoming events in an \emph{input queue} and dispatches them to consumer ports according to the scheduling type.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig_datapath.pdf}
+\includegraphics[width=0.92\textwidth]{fig_datapath.pdf}
 \caption{DLB~2.0 two-stage pipeline. \emph{Dispatch} (left): the scheduling engine load-balances events from the input queue to consumer ports; the LOCKID table pins atomic flows. \emph{Forward} (right): consumers forward processed events to a downstream queue; the reorder buffer enforces submission order for ordered mode. The counter interface (dashed red) is readable from any scheduling domain on the same physical function.}
 \label{fig:datapath}
-\end{figure}
+\end{figure*}
 
 Figure~\ref{fig:datapath} shows the dispatch pipeline. Events flow from a producer port through an input queue to the scheduling engine, which dispatches them to consumer ports according to one of four scheduling types (Section~\ref{sec:sched-types}).
 

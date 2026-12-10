@@ -14,14 +14,14 @@ os.makedirs(OUTDIR, exist_ok=True)
 
 plt.rcParams.update({
     'font.family': 'serif',
-    'font.size': 9,
-    'axes.labelsize': 10,
-    'axes.titlesize': 10,
-    'legend.fontsize': 8,
-    'xtick.labelsize': 8,
-    'ytick.labelsize': 8,
-    'lines.linewidth': 1.5,
-    'lines.markersize': 5,
+    'font.size': 10,
+    'axes.labelsize': 11,
+    'axes.titlesize': 11,
+    'legend.fontsize': 9,
+    'xtick.labelsize': 9,
+    'ytick.labelsize': 9,
+    'lines.linewidth': 1.8,
+    'lines.markersize': 6,
     'figure.dpi': 300,
     'savefig.bbox': 'tight',
     'savefig.pad_inches': 0.05,
@@ -41,93 +41,81 @@ def parse_median(s):
 # FIGURE 1: DLB Datapath Architecture Diagram
 # ============================================================
 def fig_datapath():
-    fig, ax = plt.subplots(figsize=(5.5, 3.4))
-    ax.set_xlim(0, 12.5)
-    ax.set_ylim(-0.2, 6.0)
-    ax.set_aspect('equal')
+    fig, ax = plt.subplots(figsize=(7.0, 3.7))
+    ax.set_xlim(0, 16.0)
+    ax.set_ylim(0, 7.3)
     ax.axis('off')
 
-    def box(x, y, w, h, label, color='#e8edf3', ec='#333', lw=1.2, fs=8):
-        r = FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.1',
+    def box(x, y, w, h, label, color='#e8edf3', ec='#333', lw=1.3, fs=10):
+        r = FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.08',
                            facecolor=color, edgecolor=ec, linewidth=lw)
         ax.add_patch(r)
         lines = label.split('\n')
         for i, line in enumerate(lines):
-            ax.text(x + w/2, y + h/2 + (len(lines)/2 - i - 0.5)*0.28,
+            ax.text(x + w / 2, y + h / 2 + (len(lines) / 2 - i - 0.5) * 0.40,
                     line, ha='center', va='center', fontsize=fs,
                     fontweight='bold' if i == 0 else 'normal')
 
-    def arrow(x1, y1, x2, y2, color='#333', style='->', lw=1.2):
+    def arrow(x1, y1, x2, y2, color='#333', style='->', lw=1.5):
         ax.annotate('', xy=(x2, y2), xytext=(x1, y1),
                     arrowprops=dict(arrowstyle=style, color=color, lw=lw))
 
-    # Stage 1: Dispatch path
-    box(0.2, 3.0, 1.3, 0.8, 'Producer\nPort')
-    box(2.0, 3.0, 1.3, 0.8, 'Input\nQueue')
-    box(3.8, 2.5, 1.5, 1.8, 'Scheduling\nEngine', color='#dde8f5')
+    # Main dispatch row (centered at y=3.5)
+    box(0.2, 3.0, 2.0, 1.0, 'Producer\nPort')
+    box(2.7, 3.0, 1.9, 1.0, 'Input\nQueue')
+    box(5.1, 2.7, 2.4, 1.6, 'Scheduling\nEngine', color='#dde8f5')
+    box(8.0, 3.0, 2.1, 1.0, 'Consumer\nPorts')
+    # Forward stage: reorder (upper) and direct (lower)
+    box(10.7, 4.7, 2.0, 1.0, 'Reorder\nBuffer')
+    box(10.7, 3.0, 2.0, 1.0, 'Direct\nForward')
+    box(13.3, 3.0, 2.4, 1.0, 'Downstream\nQueue')
 
-    # LOCKID table (dispatch-side, for atomic)
-    box(3.8, 4.8, 1.5, 0.7, 'LOCKID\nTable', fs=7)
+    # LOCKID table above the engine (atomic dispatch)
+    box(5.3, 5.3, 2.0, 0.9, 'LOCKID\nTable', fs=9)
+    # Credits below the input queue
+    box(2.7, 1.3, 1.9, 0.85, 'Credits\n(private)', color='#e8f5e8', fs=9)
 
-    # Consumer ports
-    box(6.0, 3.0, 1.3, 0.8, 'Consumer\nPorts')
-
-    # Stage 2: Forward path
-    box(8.0, 4.4, 1.4, 0.8, 'Reorder\nBuffer')
-    box(8.0, 3.0, 1.4, 0.8, 'Direct\nForward')
-
-    # Downstream queue
-    box(10.2, 3.0, 1.4, 0.8, 'Downstream\nQueue')
-
-    # Counter interface (red dashed)
-    r = FancyBboxPatch((2.8, 0.1), 4.0, 0.7, boxstyle='round,pad=0.1',
-                       facecolor='#fff0f0', edgecolor='#cc3333', linewidth=1.5,
+    # Counter interface (red dashed) under the engine
+    r = FancyBboxPatch((4.4, 0.2), 3.8, 0.95, boxstyle='round,pad=0.08',
+                       facecolor='#fff0f0', edgecolor='#cc3333', linewidth=1.6,
                        linestyle='dashed')
     ax.add_patch(r)
-    ax.text(4.8, 0.55, 'Counter Interface', ha='center', va='center',
-            fontsize=8, fontweight='bold', color='#cc3333')
-    ax.text(4.8, 0.25, '(cross-domain readable)', ha='center', va='center',
-            fontsize=7, color='#cc3333')
+    ax.text(6.3, 0.90, 'Counter Interface', ha='center', va='center',
+            fontsize=10, fontweight='bold', color='#cc3333')
+    ax.text(6.3, 0.48, '(cross-domain readable)', ha='center', va='center',
+            fontsize=9, color='#cc3333')
 
-    # Credits box
-    box(2.0, 1.4, 1.3, 0.65, 'Credits\n(domain-private)', color='#e8f5e8', fs=7)
-    arrow(1.2, 3.0, 2.0, 1.9, color='#555', lw=0.8)
-
-    # Stage 1 arrows: dispatch
-    arrow(1.5, 3.4, 2.0, 3.4)
-    arrow(3.3, 3.4, 3.8, 3.4)
-    arrow(5.3, 3.4, 6.0, 3.4)  # engine -> consumer
-
-    # Engine uses LOCKID for atomic dispatch
-    arrow(4.55, 4.3, 4.55, 4.8)
-    ax.text(4.0, 4.55, 'atomic\nlookup', fontsize=6, ha='center', color='#555')
-
-    # Stage 2 arrows: forward
-    arrow(7.3, 3.7, 8.0, 4.6)  # consumer -> reorder buffer (ordered)
-    arrow(7.3, 3.3, 8.0, 3.4)  # consumer -> direct forward
-
+    # Dispatch-row arrows
+    arrow(2.2, 3.5, 2.7, 3.5)
+    arrow(4.6, 3.5, 5.1, 3.5)
+    arrow(7.5, 3.5, 8.0, 3.5)
+    # Credits -> input queue
+    arrow(3.65, 2.15, 3.65, 3.0, color='#555', lw=1.0)
+    # Engine -> LOCKID (atomic lookup)
+    arrow(6.3, 4.3, 6.3, 5.3)
+    ax.text(5.1, 4.85, 'atomic\nlookup', fontsize=9, ha='right', va='center', color='#555')
+    # Consumer -> reorder / direct
+    arrow(10.1, 3.9, 10.7, 4.9)
+    arrow(10.1, 3.4, 10.7, 3.5)
+    ax.text(10.15, 4.55, 'ordered', fontsize=9, ha='left', color='#555')
+    ax.text(10.15, 2.75, 'unord./dir.', fontsize=9, ha='left', color='#555')
     # Reorder / direct -> downstream
-    arrow(9.4, 4.8, 10.2, 3.7)
-    arrow(9.4, 3.4, 10.2, 3.4)
-
-    # Stage labels
-    ax.text(3.2, 5.6, 'Dispatch (load-balanced)', fontsize=7.5,
-            ha='center', va='center', fontstyle='italic', color='#333')
-    ax.annotate('', xy=(5.5, 5.5), xytext=(0.8, 5.5),
-                arrowprops=dict(arrowstyle='-', color='#aaa', lw=0.6))
-    ax.text(9.3, 5.6, 'Forward (ordered)', fontsize=7.5,
-            ha='center', va='center', fontstyle='italic', color='#333')
-    ax.annotate('', xy=(11.5, 5.5), xytext=(7.3, 5.5),
-                arrowprops=dict(arrowstyle='-', color='#aaa', lw=0.6))
-
-    # Path labels
-    ax.text(7.5, 4.65, 'ordered', fontsize=6.5, ha='center', color='#555')
-    ax.text(7.5, 3.1, 'unord./dir.', fontsize=6.5, ha='center', color='#555')
-
-    # Counter interface dashed arrow up
-    ax.annotate('', xy=(4.8, 2.5), xytext=(4.8, 0.8),
-                arrowprops=dict(arrowstyle='->', color='#cc3333', lw=1.0,
+    arrow(12.7, 5.0, 13.3, 3.9)
+    arrow(12.7, 3.5, 13.3, 3.5)
+    # Counter interface dashed arrow up into the engine
+    ax.annotate('', xy=(6.3, 2.7), xytext=(6.3, 1.15),
+                arrowprops=dict(arrowstyle='->', color='#cc3333', lw=1.2,
                                 linestyle='dashed'))
+
+    # Stage labels with brackets
+    ax.text(4.3, 6.9, 'Dispatch (load-balanced)', fontsize=10,
+            ha='center', va='center', fontstyle='italic', color='#333')
+    ax.annotate('', xy=(9.2, 6.6), xytext=(0.5, 6.6),
+                arrowprops=dict(arrowstyle='-', color='#aaa', lw=0.8))
+    ax.text(12.8, 6.9, 'Forward (ordered)', fontsize=10,
+            ha='center', va='center', fontstyle='italic', color='#333')
+    ax.annotate('', xy=(15.7, 6.6), xytext=(10.4, 6.6),
+                arrowprops=dict(arrowstyle='-', color='#aaa', lw=0.8))
 
     fig.savefig(os.path.join(OUTDIR, 'fig_datapath.pdf'))
     plt.close(fig)
@@ -154,13 +142,13 @@ def fig_exp4_sweep():
         (ordered_imm, 'Ordered (immediate)', COLORS[2], '^', '--'),
     ]:
         x, y = zip(*sorted(data))
-        ax.plot(x, y, marker=marker, color=color, label=label, linestyle=ls, markersize=4)
+        ax.plot(x, y, marker=marker, color=color, label=label, linestyle=ls, markersize=6)
 
     ax.axhline(64, color='#999', linestyle=':', linewidth=0.8, label='limit = 64')
     ax.set_xlabel('Events Offered')
     ax.set_ylabel('Events Delivered to Workers')
     ax.set_ylim(0, 100)
-    ax.legend(fontsize=6.5, loc='upper left')
+    ax.legend(fontsize=9, loc='upper left')
     ax.grid(True, alpha=0.3)
     fig.savefig(os.path.join(OUTDIR, 'fig_exp4_sweep.pdf'))
     plt.close(fig)
@@ -186,14 +174,14 @@ def fig_sn_reconfig():
     ]
     for key, label, color, marker, ls in labels:
         x, y = zip(*sorted(phases[key]))
-        ax.plot(x, y, marker=marker, color=color, label=label, linestyle=ls, markersize=4)
+        ax.plot(x, y, marker=marker, color=color, label=label, linestyle=ls, markersize=6)
 
     ax.axhline(64, color=COLORS[0], linestyle=':', linewidth=0.6, alpha=0.5)
     ax.axhline(128, color=COLORS[1], linestyle=':', linewidth=0.6, alpha=0.5)
     ax.set_xlabel('Events Offered')
     ax.set_ylabel('Events Delivered to Workers')
     ax.set_ylim(0, 175)
-    ax.legend(fontsize=6, loc='upper left')
+    ax.legend(fontsize=9, loc='upper left')
     ax.grid(True, alpha=0.3)
     fig.savefig(os.path.join(OUTDIR, 'fig_sn_reconfig.pdf'))
     plt.close(fig)
@@ -216,7 +204,7 @@ def fig_patched_limit():
         rows = read_csv(path)
         data = [(int(r['offered']), int(r['delivered_to_workers'])) for r in rows]
         x, y = zip(*sorted(data))
-        ax.plot(x, y, marker=marker, color=color, label=label, linestyle='-', markersize=4)
+        ax.plot(x, y, marker=marker, color=color, label=label, linestyle='-', markersize=6)
 
     for lim, c in [(64, COLORS[0]), (48, COLORS[1]), (32, COLORS[2]), (16, COLORS[3])]:
         ax.axhline(lim, color=c, linestyle=':', linewidth=0.5, alpha=0.4)
@@ -224,7 +212,7 @@ def fig_patched_limit():
     ax.set_xlabel('Events Offered')
     ax.set_ylabel('Events Delivered to Workers')
     ax.set_ylim(0, 100)
-    ax.legend(fontsize=6.5, loc='center right')
+    ax.legend(fontsize=9, loc='upper left')
     ax.grid(True, alpha=0.3)
     fig.savefig(os.path.join(OUTDIR, 'fig_patched_limit.pdf'))
     plt.close(fig)
@@ -263,7 +251,7 @@ def fig_credits():
     ax.set_ylabel('Events Accepted')
     ax.set_xlim(0, 2200)
     ax.set_ylim(0, 2200)
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=9)
     ax.grid(True, alpha=0.3)
     fig.savefig(os.path.join(OUTDIR, 'fig_credits.pdf'))
     plt.close(fig)
@@ -299,7 +287,7 @@ def fig_exp5a():
     ax.set_xlabel('Sample Index')
     ax.set_ylabel('Inflight Count')
     ax.set_ylim(-2, 70)
-    ax.legend(fontsize=6.5, loc='upper right', markerscale=8)
+    ax.legend(fontsize=9, loc='upper right', markerscale=8)
     ax.grid(True, alpha=0.3)
     fig.savefig(os.path.join(OUTDIR, 'fig_exp5a.pdf'))
     plt.close(fig)
@@ -330,13 +318,13 @@ def fig_exp10_traces():
         # Take first 5000 samples, downsample by 5
         counts = counts[:5000:5]
         ax.plot(range(len(counts)), counts, color=color, linewidth=0.6, alpha=0.8)
-        ax.set_title(name, fontsize=8, fontweight='bold')
+        ax.set_title(name, fontsize=10, fontweight='bold')
         ax.set_ylim(-2, 55)
         ax.grid(True, alpha=0.2)
         if idx >= 2:
-            ax.set_xlabel('Sample', fontsize=7)
+            ax.set_xlabel('Sample', fontsize=9)
         if idx % 2 == 0:
-            ax.set_ylabel('Count', fontsize=7)
+            ax.set_ylabel('Count', fontsize=9)
 
     fig.tight_layout(h_pad=0.8, w_pad=0.5)
     fig.savefig(os.path.join(OUTDIR, 'fig_exp10_traces.pdf'))
@@ -359,9 +347,9 @@ def fig_padded_vs_unpadded():
             counts.append(int(r['count']))
     counts = counts[:5000:5]
     ax1.plot(range(len(counts)), counts, color=COLORS[0], linewidth=0.6)
-    ax1.set_title('Leaky (batch)', fontsize=8)
-    ax1.set_ylabel('Count', fontsize=7)
-    ax1.set_xlabel('Sample', fontsize=7)
+    ax1.set_title('Leaky (batch)', fontsize=10)
+    ax1.set_ylabel('Count', fontsize=9)
+    ax1.set_xlabel('Sample', fontsize=9)
     ax1.set_ylim(-2, 60)
     ax1.grid(True, alpha=0.2)
 
@@ -374,8 +362,8 @@ def fig_padded_vs_unpadded():
             counts.append(int(r['count']))
     counts = counts[:5000:5]
     ax2.plot(range(len(counts)), counts, color=COLORS[1], linewidth=0.6)
-    ax2.set_title('Padded (batch)', fontsize=8)
-    ax2.set_xlabel('Sample', fontsize=7)
+    ax2.set_title('Padded (batch)', fontsize=10)
+    ax2.set_xlabel('Sample', fontsize=9)
     ax2.set_ylim(-2, 60)
     ax2.grid(True, alpha=0.2)
 
@@ -395,19 +383,19 @@ def fig_classify():
     realistic = [100.0, 25.0, 19.2]
     x = np.arange(len(cats))
     w = 0.3
-    ax.bar(x - w/2, static, w, label='Static victim', color=COLORS[0])
-    ax.bar(x + w/2, realistic, w, label='Realistic victim (Exp 10)', color=COLORS[1])
+    ax.bar(x - w/2, static, w, label='Static', color=COLORS[0])
+    ax.bar(x + w/2, realistic, w, label='Realistic (Exp 10)', color=COLORS[1])
     ax.axhline(25, color='#999', linestyle=':', linewidth=0.8, label='Chance (25%)')
     ax.set_xticks(x)
     ax.set_xticklabels(cats)
     ax.set_ylabel('Accuracy (%)')
-    ax.set_ylim(0, 115)
-    ax.legend(fontsize=6.5)
+    ax.set_ylim(0, 118)
+    ax.legend(fontsize=9, loc='upper right')
     ax.grid(True, axis='y', alpha=0.3)
-    # Value labels
+    # Value labels (diverge left/right so equal-height bars don't overprint)
     for i in range(3):
-        ax.text(x[i]-w/2, static[i]+2, f'{static[i]:.1f}', ha='center', fontsize=6)
-        ax.text(x[i]+w/2, realistic[i]+2, f'{realistic[i]:.1f}', ha='center', fontsize=6)
+        ax.text(x[i]-w/2, static[i]+2, f'{static[i]:.1f}', ha='right', fontsize=8)
+        ax.text(x[i]+w/2, realistic[i]+2, f'{realistic[i]:.1f}', ha='left', fontsize=8)
     fig.savefig(os.path.join(OUTDIR, 'fig_classify.pdf'))
     plt.close(fig)
     print('  fig_classify.pdf')
@@ -434,14 +422,14 @@ def fig_timing():
     ax.plot(x, p99s, 's-', color=COLORS[1], label='p99', markersize=7, zorder=3)
     for i in range(len(x)):
         ax.annotate(str(p50s[i]), (x[i], p50s[i]), textcoords='offset points',
-                    xytext=(-18, -12), fontsize=6.5, color=COLORS[0])
+                    xytext=(-18, -12), fontsize=9, color=COLORS[0])
         ax.annotate(str(p99s[i]), (x[i], p99s[i]), textcoords='offset points',
-                    xytext=(-18, 6), fontsize=6.5, color=COLORS[1])
+                    xytext=(-18, 6), fontsize=9, color=COLORS[1])
     ax.set_xticks(x)
-    ax.set_xticklabels(conditions, fontsize=7)
+    ax.set_xticklabels(conditions, fontsize=9)
     ax.set_ylabel('Latency (ns)')
-    ax.set_ylim(1350, 1950)
-    ax.legend(fontsize=6.5, loc='upper right')
+    ax.set_ylim(1350, 2000)
+    ax.legend(fontsize=9, loc='upper right')
     ax.grid(True, alpha=0.3)
     fig.savefig(os.path.join(OUTDIR, 'fig_timing.pdf'))
     plt.close(fig)
@@ -473,12 +461,12 @@ def fig_perf_balanced():
         if not pts:
             continue
         x, y = zip(*pts)
-        ax.plot(x, y, marker=marker, color=color, label=label, markersize=4)
+        ax.plot(x, y, marker=marker, color=color, label=label, markersize=6)
 
     ax.set_yscale('log')
     ax.set_xlabel('Offered Load (k events/s)')
     ax.set_ylabel('p99 Latency (μs)')
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=9)
     ax.grid(True, alpha=0.3, which='both')
     fig.savefig(os.path.join(OUTDIR, 'fig_perf_balanced.pdf'))
     plt.close(fig)
@@ -510,12 +498,12 @@ def fig_perf_imbalanced():
         if not pts:
             continue
         x, y = zip(*pts)
-        ax.plot(x, y, marker=marker, color=color, label=label, markersize=4)
+        ax.plot(x, y, marker=marker, color=color, label=label, markersize=6)
 
     ax.set_yscale('log')
     ax.set_xlabel('Offered Load (k events/s)')
     ax.set_ylabel('p99 Latency (μs)')
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=9)
     ax.grid(True, alpha=0.3, which='both')
     fig.savefig(os.path.join(OUTDIR, 'fig_perf_imbalanced.pdf'))
     plt.close(fig)
